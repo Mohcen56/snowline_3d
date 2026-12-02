@@ -1,0 +1,9 @@
+# Exclude source zip folder, prompt docs, and unused assets
+SNOWLINE_Assets/
+3D_Character_Prompts_Guide.pdf
+SNOWLINE_Paris_Master_Prompt.md
+assets/runway/p-cargo.webp
+assets/runway/p-puffer.webp
+.vercel
+.DS_Store
+Thumbs.db

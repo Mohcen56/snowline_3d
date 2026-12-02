@@ -1,0 +1,4423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SNOWLINE® Paris — Winter '27 Collection</title>
+  <meta name="description" content="SNOWLINE® Paris — Winter '27 editorial 3D lookbook and interactive Shop the Look storefront featuring Kairo.">
+
+  <!-- Fonts: non-render-blocking Google Fonts (Archivo + Outfit) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Outfit:wght@400..700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Outfit:wght@400..700&display=swap"></noscript>
+
+  <!-- Preload hero still (19 KB) for instant LCP on all viewports -->
+  <link rel="preload" as="image" href="assets/hero.webp" fetchpriority="high">
+
+  <style>
+    :root {
+      --bg: #e9e6e1;
+      --ink: #0b0b0b;
+      --mute: #77736d;
+      --line: rgba(11, 11, 11, 0.14);
+      --pill: rgba(255, 255, 255, 0.42);
+      --pill-hover: rgba(255, 255, 255, 0.72);
+      --accent: #7FB8D9;
+      --accent-ink: #071923;
+      --ease-main: cubic-bezier(.16, 1, .3, 1);
+      --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+      --ease-sheet: cubic-bezier(.32, .72, 0, 1);
+      --font-display: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-head: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+      --nav-h: 78px;
+      --bar-h: 64px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-display);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+    }
+
+    html.lenis, html.lenis body {
+      height: auto;
+      scroll-behavior: auto;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: clip;
+      position: relative;
+      line-height: 1.4;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ============================================================
+       1. GLOBAL ATMOSPHERE: FILM GRAIN & SOFT INSET VIGNETTE
+       ============================================================ */
+    .fx-grain {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 900;
+      pointer-events: none;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+      contain: strict;
+    }
+
+    @keyframes grainShift {
+      0%   { transform: translate3d(0, 0, 0); }
+      25%  { transform: translate3d(-2%, 1.5%, 0); }
+      50%  { transform: translate3d(1.5%, -2%, 0); }
+      75%  { transform: translate3d(-1%, -1.5%, 0); }
+      100% { transform: translate3d(0, 0, 0); }
+    }
+
+    .fx-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 899;
+      pointer-events: none;
+      box-shadow: inset 0 0 130px rgba(11, 11, 11, 0.11);
+    }
+
+    /* ============================================================
+       2. PRELOADER (MAX 2.5s)
+       ============================================================ */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      transition: opacity 0.65s var(--ease-main), visibility 0.65s var(--ease-main);
+    }
+
+    #preloader.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .preloader-word {
+      display: flex;
+      overflow: hidden;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-stretch: 112%;
+      font-size: clamp(2.1rem, 6vw, 4.4rem);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      line-height: 1;
+      padding-left: 0.12em;
+    }
+
+    .preloader-word span {
+      display: inline-block;
+      transform: translateY(115%);
+      animation: letterRise 0.75s var(--ease-main) forwards;
+    }
+
+    @keyframes letterRise {
+      to { transform: translateY(0); }
+    }
+
+    .preloader-bar-wrap {
+      width: min(260px, 60vw);
+      height: 2px;
+      background: var(--line);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .preloader-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.2s linear;
+    }
+
+    .preloader-meta {
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--mute);
+    }
+
+    /* ============================================================
+       3. FIXED TOP NAV, FULL-SCREEN MENU OVERLAY & BOTTOM BAR
+       ============================================================ */
+    .top-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-h);
+      z-index: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(16px, 2.8vw, 36px);
+      pointer-events: none;
+    }
+
+    .top-nav > * {
+      pointer-events: auto;
+    }
+
+    .nav-left {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+    }
+
+    .glass-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      height: 44px;
+      padding: 0 18px 0 8px;
+      border-radius: 999px;
+      background: var(--pill);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: background 0.35s var(--ease-main), border-color 0.35s var(--ease-main), opacity 0.45s var(--ease-main), transform 0.45s var(--ease-main);
+      white-space: nowrap;
+    }
+
+    .glass-pill--text {
+      padding: 0 20px;
+    }
+
+    .glass-pill:hover {
+      background: var(--pill-hover);
+      border-color: rgba(11, 11, 11, 0.26);
+    }
+
+    .play-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      transition: transform 0.45s var(--ease-spring), background 0.3s var(--ease-main), color 0.3s var(--ease-main);
+      flex-shrink: 0;
+    }
+
+    .glass-pill:hover .play-dot {
+      transform: rotate(90deg);
+      background: var(--accent);
+      color: var(--ink);
+    }
+
+    .nav-compact-logo {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(calc(-50% + 10px));
+      opacity: 0;
+      pointer-events: none;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 10px 4px;
+      transition: opacity 0.45s var(--ease-main), transform 0.45s var(--ease-main);
+    }
+
+    .nav-compact-logo sup {
+      font-size: 0.58em;
+      vertical-align: super;
+      margin-left: 1px;
+    }
+
+    .nav-center {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink);
+      transition: opacity 0.45s var(--ease-main), transform 0.45s var(--ease-main);
+      pointer-events: none;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .bag-btn {
+      position: relative;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--pill);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: grid;
+      place-items: center;
+      transition: background 0.3s var(--ease-main), transform 0.3s var(--ease-spring);
+    }
+
+    .bag-btn:hover {
+      background: var(--pill-hover);
+      transform: translateY(-1px);
+    }
+
+    .bag-count {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      line-height: 1;
+      transition: transform 0.35s var(--ease-spring), background 0.25s ease;
+    }
+
+    .bag-count.has-items {
+      background: var(--accent);
+      color: var(--ink);
+    }
+
+    .bag-count.is-bump {
+      transform: scale(1.35);
+    }
+
+    .menu-btn {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      position: relative;
+      box-shadow: 0 6px 20px rgba(11, 11, 11, 0.06);
+      transition: transform 0.35s var(--ease-spring), background 0.3s ease;
+    }
+
+    .menu-btn:hover {
+      transform: scale(1.04);
+    }
+
+    .menu-lines {
+      width: 18px;
+      height: 12px;
+      position: relative;
+    }
+
+    .menu-lines span {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 1.6px;
+      background: var(--ink);
+      border-radius: 2px;
+      transition: transform 0.4s var(--ease-main), top 0.4s var(--ease-main), opacity 0.25s ease;
+    }
+
+    .menu-lines span:nth-child(1) { top: 2px; }
+    .menu-lines span:nth-child(2) { top: 9px; }
+
+    .menu-btn[aria-expanded="true"] .menu-lines span:nth-child(1) {
+      top: 5.5px;
+      transform: rotate(45deg);
+    }
+
+    .menu-btn[aria-expanded="true"] .menu-lines span:nth-child(2) {
+      top: 5.5px;
+      transform: rotate(-45deg);
+    }
+
+    /* Scrolled past hero state */
+    body.scrolled-past-hero .nav-pill-hero,
+    body.scrolled-past-hero .nav-center {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-8px);
+    }
+
+    body.scrolled-past-hero .nav-center {
+      transform: translate(-50%, -8px);
+    }
+
+    body.scrolled-past-hero .nav-compact-logo {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(-50%);
+    }
+
+    /* Full-screen frosted menu overlay */
+    .menu-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 650;
+      background: rgba(233, 230, 225, 0.78);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(24px, 6vw, 80px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.5s var(--ease-main), visibility 0.5s var(--ease-main);
+    }
+
+    .menu-overlay.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .menu-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(14px, 2.6vh, 28px);
+      max-width: 900px;
+    }
+
+    .menu-list li {
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: clamp(12px, 2vh, 22px);
+    }
+
+    .menu-link {
+      display: flex;
+      align-items: baseline;
+      gap: clamp(16px, 3vw, 40px);
+      font-family: var(--font-head);
+      font-size: clamp(2.1rem, 6.2vw, 5.2rem);
+      font-weight: 400;
+      letter-spacing: -0.025em;
+      line-height: 1.05;
+      transform: translateY(105%);
+      transition: transform 0.65s var(--ease-main), color 0.3s ease;
+    }
+
+    .menu-overlay.is-open .menu-link {
+      transform: translateY(0);
+    }
+
+    .menu-overlay.is-open .menu-list li:nth-child(2) .menu-link { transition-delay: 0.07s; }
+    .menu-overlay.is-open .menu-list li:nth-child(3) .menu-link { transition-delay: 0.14s; }
+
+    .menu-link:hover {
+      color: var(--accent);
+    }
+
+    .menu-num {
+      font-family: var(--font-display);
+      font-size: clamp(0.8rem, 1.2vw, 1rem);
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      color: var(--mute);
+    }
+
+    .menu-foot {
+      margin-top: clamp(28px, 5vh, 52px);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--mute);
+    }
+
+    /* Bottom fixed bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: var(--bar-h);
+      z-index: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(14px, 2.8vw, 36px) 10px;
+      pointer-events: none;
+    }
+
+    .bottom-bar > * {
+      pointer-events: auto;
+    }
+
+    .bar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .leopard-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--pill);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: grid;
+      place-items: center;
+      transition: transform 0.35s var(--ease-spring), background 0.3s ease;
+    }
+
+    .leopard-btn:hover {
+      background: var(--pill-hover);
+      transform: translateY(-2px);
+    }
+
+    .scroll-switch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: var(--pill);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      transition: background 0.3s ease, transform 0.3s var(--ease-spring);
+    }
+
+    .scroll-switch-btn:hover {
+      background: var(--pill-hover);
+      transform: translateY(-1px);
+    }
+
+    .keycap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: rgba(11, 11, 11, 0.08);
+      border: 1px solid rgba(11, 11, 11, 0.22);
+      box-shadow: 0 1px 0 rgba(11, 11, 11, 0.18);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+    }
+
+    .bar-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .size-guide-link {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 10px 6px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: color 0.25s ease;
+    }
+
+    .size-guide-link:hover {
+      color: var(--accent);
+    }
+
+    .progress-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .progress-dots button {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(11, 11, 11, 0.22);
+      transition: transform 0.35s var(--ease-spring), background 0.3s ease;
+      position: relative;
+    }
+
+    .progress-dots button::after {
+      content: "";
+      position: absolute;
+      inset: -10px;
+    }
+
+    .progress-dots button.is-active {
+      background: var(--ink);
+      transform: scale(1.45);
+    }
+
+    /* ============================================================
+       4 & 5. SHARED SCROLL-SCRUBBED STAGE + HERO + STORY
+       ============================================================ */
+    #stage {
+      position: relative;
+      width: 100%;
+    }
+
+    .stage-sticky {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      height: 100svh;
+      overflow: hidden;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    #scene-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .stage-overlay-flow {
+      position: relative;
+      z-index: 10;
+      margin-top: -100svh;
+    }
+
+    /* Mobile-only static media layers (hidden on desktop) */
+    .mobile-still-hero,
+    .mobile-still-story {
+      display: none;
+    }
+
+    /* Hero section */
+    #hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: calc(var(--nav-h) + 6px) clamp(16px, 2.8vw, 36px) calc(var(--bar-h) + 22px);
+      overflow: hidden;
+    }
+
+    .hero-wordmark-wrap {
+      width: 100%;
+      overflow: visible;
+      position: relative;
+      z-index: 3;
+    }
+
+    .hero-wordmark {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-stretch: 118%;
+      font-size: clamp(2.1rem, 7.6vw, 7.8rem);
+      line-height: 0.92;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: var(--ink);
+      user-select: none;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-wordmark sup {
+      font-size: 0.36em;
+      font-weight: 700;
+      vertical-align: top;
+      position: relative;
+      top: 0.22em;
+      margin-right: 0.08em;
+    }
+
+    .hero-copy-row {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-top: auto;
+    }
+
+    .hero-block {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: clamp(11px, 1.05vw, 13.5px);
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      line-height: 1.45;
+    }
+
+    .hero-block--right {
+      text-align: right;
+      align-items: flex-end;
+    }
+
+    .hero-block .dim {
+      color: var(--mute);
+      font-weight: 500;
+    }
+
+    .hero-serial {
+      margin-top: 14px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-serial .arrow {
+      color: var(--accent);
+    }
+
+    /* Story section (#walk) */
+    #walk {
+      position: relative;
+      height: 260svh;
+    }
+
+    .walk-sticky {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      width: 100%;
+      padding: calc(var(--nav-h) + 24px) clamp(20px, 4.5vw, 68px) calc(var(--bar-h) + 32px);
+      display: flex;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .story-panel {
+      position: absolute;
+      max-width: min(350px, 30vw);
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s var(--ease-main), transform 0.65s var(--ease-main);
+      pointer-events: none;
+    }
+
+    .story-panel.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* Panel 1 on the right (Kairo orbits to left side at mid-video) */
+    .story-panel--1 {
+      right: clamp(20px, 3.8vw, 56px);
+      top: 50%;
+      margin-top: -110px;
+    }
+
+    /* Panel 2 on the left (Kairo finishes right-of-center) */
+    .story-panel--2 {
+      left: clamp(20px, 3.8vw, 56px);
+      top: 50%;
+      margin-top: -100px;
+    }
+
+    .story-index {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--mute);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .story-title {
+      font-family: var(--font-head);
+      font-size: clamp(1.75rem, 3.1vw, 2.75rem);
+      font-weight: 500;
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .story-body {
+      font-size: clamp(13.5px, 1.05vw, 15px);
+      line-height: 1.65;
+      color: rgba(11, 11, 11, 0.78);
+      max-width: 38ch;
+    }
+
+    .story-body .hl {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .walk-dashes {
+      position: absolute;
+      left: clamp(24px, 5vw, 76px);
+      bottom: calc(var(--bar-h) + 28px);
+      display: flex;
+      gap: 10px;
+      pointer-events: auto;
+    }
+
+    .walk-dash {
+      width: 48px;
+      height: 2px;
+      background: var(--line);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .walk-dash-fill {
+      position: absolute;
+      inset: 0;
+      background: var(--ink);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.12s linear;
+    }
+
+    /* ============================================================
+       6. "SHOP THE LOOK." 3D TURNING RING STOREFRONT (<shop-look>)
+       ============================================================ */
+    shop-look {
+      display: block;
+      position: relative;
+      z-index: 20;
+      background: var(--bg);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding-top: var(--nav-h);
+      padding-bottom: var(--bar-h);
+      overflow-x: clip;
+    }
+
+    .sl-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 380px;
+      min-height: calc(100svh - var(--nav-h));
+      height: calc(100svh - var(--nav-h));
+      max-height: 980px;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    /* Left column: header + 3D ring stage + controls */
+    .sl-left {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      padding: clamp(22px, 3vh, 34px) clamp(20px, 3vw, 40px) clamp(18px, 2.4vh, 28px);
+      position: relative;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .sl-header {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .sl-title {
+      font-family: var(--font-head);
+      font-size: 46px;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.02;
+      color: var(--ink);
+    }
+
+    .sl-subtitle {
+      font-size: 12px;
+      color: var(--mute);
+      max-width: 46ch;
+      line-height: 1.5;
+    }
+
+    /* 3D Ring Stage */
+    .sl-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 380px;
+      overflow: hidden;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: none;
+    }
+
+    .sl-stage.is-dragging {
+      cursor: grabbing;
+    }
+
+    .sl-ring-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      isolation: isolate;
+      pointer-events: none;
+    }
+
+    .sl-body {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: center bottom;
+      will-change: transform, opacity, filter;
+      pointer-events: auto;
+      cursor: none;
+    }
+
+    .sl-body-img {
+      height: 100%;
+      width: auto;
+      object-fit: contain;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+      filter: drop-shadow(0 18px 24px rgba(11, 11, 11, 0.08));
+    }
+
+    .sl-shadow {
+      position: absolute;
+      left: 50%;
+      bottom: -6px;
+      width: 58%;
+      height: 22px;
+      transform: translateX(-50%);
+      background: radial-gradient(ellipse at center, rgba(11, 11, 11, 0.32) 0%, rgba(11, 11, 11, 0.1) 46%, rgba(11, 11, 11, 0) 74%);
+      filter: blur(5px);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* Soft white skewed light sweep on look change */
+    .sl-sweep {
+      position: absolute;
+      inset: -10% -30%;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0;
+      background: linear-gradient(
+        105deg,
+        rgba(255, 255, 255, 0) 25%,
+        rgba(255, 255, 255, 0.45) 50%,
+        rgba(255, 255, 255, 0) 75%
+      );
+      transform: translateX(-110%) skewX(-18deg);
+    }
+
+    .sl-sweep.is-sweeping {
+      animation: lightSweep 1.5s var(--ease-main) forwards;
+    }
+
+    @keyframes lightSweep {
+      0%   { opacity: 0; transform: translateX(-95%) skewX(-18deg); }
+      18%  { opacity: 0.75; }
+      82%  { opacity: 0.55; }
+      100% { opacity: 0; transform: translateX(95%) skewX(-18deg); }
+    }
+
+    /* Custom 84px frosted-glass stage cursor */
+    .sl-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.54);
+      border: 1px solid rgba(11, 11, 11, 0.16);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: grid;
+      place-items: center;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink);
+      pointer-events: none;
+      z-index: 950;
+      opacity: 0;
+      transform: translate3d(-100px, -100px, 0) translate(-50%, -50%) scale(0.75);
+      transition: opacity 0.25s ease, width 0.28s var(--ease-spring), height 0.28s var(--ease-spring), background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .sl-cursor.is-visible {
+      opacity: 1;
+    }
+
+    .sl-cursor.is-view {
+      background: rgba(255, 255, 255, 0.78);
+      border-color: var(--ink);
+    }
+
+    .sl-cursor.is-dot {
+      width: 14px;
+      height: 14px;
+      background: var(--accent);
+      border-color: transparent;
+      color: transparent;
+    }
+
+    /* Stage bottom controls */
+    .sl-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 15;
+      padding-top: 8px;
+    }
+
+    .sl-icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--pill);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s var(--ease-spring);
+    }
+
+    .sl-icon-btn:hover {
+      background: var(--pill-hover);
+      border-color: rgba(11, 11, 11, 0.3);
+      transform: scale(1.04);
+    }
+
+    .sl-ticks {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+      min-width: 0;
+      justify-content: center;
+    }
+
+    .sl-tick {
+      height: 44px;
+      min-width: 44px;
+      width: 44px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.25);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+      overflow: hidden;
+      transition: width 0.5s var(--ease-main), background 0.3s ease, border-color 0.3s ease;
+      text-align: left;
+    }
+
+    .sl-tick-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    .sl-tick-num {
+      color: var(--mute);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .sl-tick-name {
+      opacity: 0;
+      transform: translateX(-4px);
+      transition: opacity 0.3s ease, transform 0.35s var(--ease-main);
+      font-weight: 600;
+      color: var(--ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sl-tick-bar {
+      width: 100%;
+      height: 2px;
+      background: var(--line);
+      border-radius: 2px;
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .sl-tick-fill {
+      width: 0%;
+      height: 100%;
+      background: var(--accent);
+    }
+
+    .sl-tick:not([aria-current="true"]) {
+      align-items: center;
+      padding: 0;
+    }
+
+    .sl-tick:not([aria-current="true"]) .sl-tick-name,
+    .sl-tick:not([aria-current="true"]) .sl-tick-bar {
+      display: none;
+    }
+
+    .sl-tick[aria-current="true"] {
+      width: 190px;
+      padding: 0 14px;
+      background: rgba(255, 255, 255, 0.72);
+      border-color: rgba(11, 11, 11, 0.28);
+    }
+
+    .sl-tick[aria-current="true"] .sl-tick-num {
+      color: var(--ink);
+    }
+
+    .sl-tick[aria-current="true"] .sl-tick-name {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .sl-tick[aria-current="true"] .sl-tick-bar {
+      opacity: 1;
+    }
+
+    /* Right panel: In this look + 3 products + bundle footer */
+    .sl-panel {
+      border-left: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      background: rgba(233, 230, 225, 0.65);
+      min-height: 0;
+    }
+
+    .sl-panel-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 24px 24px 16px;
+      border-bottom: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+
+    .sl-panel-head h3 {
+      font-family: var(--font-head);
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
+    .sl-panel-count {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mute);
+    }
+
+    .sl-products {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sl-prod-row {
+      padding: 14px 4px;
+      border-bottom: 1px solid var(--line);
+      transition: background 0.35s ease;
+      border-radius: 10px;
+    }
+
+    .sl-prod-row:last-child {
+      border-bottom: none;
+    }
+
+    .sl-prod-row.is-highlighted {
+      background: rgba(127, 184, 217, 0.22);
+      box-shadow: inset 0 0 0 1.5px var(--accent);
+    }
+
+    .sl-prod-main {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr) 44px;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .sl-thumb {
+      position: relative;
+      width: 92px;
+      aspect-ratio: 4 / 5;
+      border-radius: 8px;
+      overflow: hidden;
+      background: rgba(11, 11, 11, 0.04);
+      border: 1px solid rgba(11, 11, 11, 0.07);
+    }
+
+    .sl-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s var(--ease-main);
+    }
+
+    .sl-prod-row:hover .sl-thumb img {
+      transform: scale(1.06);
+    }
+
+    .sl-badge {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(11, 11, 11, 0.82);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+
+    .sl-prod-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .sl-prod-brand {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--mute);
+    }
+
+    .sl-prod-name {
+      font-family: var(--font-head);
+      font-size: 14.5px;
+      font-weight: 500;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .sl-prod-price {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sl-add-trigger {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.65);
+      display: grid;
+      place-items: center;
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.3s var(--ease-spring), color 0.25s ease;
+    }
+
+    .sl-add-trigger:hover {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+      transform: scale(1.06);
+    }
+
+    .sl-add-trigger.is-loading {
+      pointer-events: none;
+    }
+
+    .sl-add-trigger.is-added {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--ink);
+    }
+
+    .sl-add-trigger.is-added::after {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      animation: ringBurst 0.65s var(--ease-main) forwards;
+    }
+
+    @keyframes ringBurst {
+      0%   { transform: scale(0.9); opacity: 0.9; }
+      100% { transform: scale(1.75); opacity: 0; }
+    }
+
+    .sl-spinner {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid rgba(11, 11, 11, 0.2);
+      border-top-color: var(--ink);
+      animation: spin 0.6s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Inline size drawer inside product row */
+    .sl-size-drawer {
+      overflow: hidden;
+      max-height: 0;
+      opacity: 0;
+      transition: max-height 0.42s var(--ease-main), opacity 0.3s ease, margin-top 0.3s ease;
+    }
+
+    .sl-size-drawer.is-open {
+      max-height: 190px;
+      opacity: 1;
+      margin-top: 12px;
+    }
+
+    .sl-size-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--mute);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .sl-size-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .sl-size-pill {
+      min-width: 44px;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.55);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .sl-size-pill:hover {
+      border-color: var(--ink);
+    }
+
+    .sl-size-pill.is-selected {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .sl-confirm-btn {
+      width: 100%;
+      height: 44px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      transition: background 0.25s ease, opacity 0.25s ease;
+    }
+
+    .sl-confirm-btn:hover:not(:disabled) {
+      background: #232323;
+    }
+
+    .sl-confirm-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* Bundle footer */
+    .sl-bundle {
+      padding: 18px 24px 22px;
+      border-top: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.34);
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sl-bundle-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .sl-bundle-copy {
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .sl-bundle-copy span {
+      display: block;
+      font-size: 11px;
+      color: var(--mute);
+      font-weight: 400;
+    }
+
+    .sl-bundle-prices {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .sl-bundle-orig {
+      display: block;
+      font-size: 11px;
+      color: var(--mute);
+      text-decoration: line-through;
+    }
+
+    .sl-bundle-disc {
+      font-family: var(--font-head);
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .sl-bundle-btn {
+      width: 100%;
+      height: 46px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      transition: background 0.25s ease, transform 0.25s var(--ease-spring);
+    }
+
+    .sl-bundle-btn:hover {
+      background: #222;
+      transform: translateY(-1px);
+    }
+
+    /* ============================================================
+       "VIEW LOOK" FLIP POPUP + SPRING OUTFIT PINS
+       ============================================================ */
+    .sl-popup {
+      position: absolute;
+      inset: 0;
+      z-index: 1500;
+      background: rgba(233, 230, 225, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.45s var(--ease-main), visibility 0.45s var(--ease-main);
+    }
+
+    .sl-popup.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .sl-popup-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #fff;
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      z-index: 5;
+      transition: transform 0.3s var(--ease-spring);
+    }
+
+    .sl-popup-close:hover {
+      transform: rotate(90deg);
+    }
+
+    .sl-popup-label {
+      position: absolute;
+      top: 22px;
+      left: 24px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--mute);
+    }
+
+    .sl-popup-figure {
+      position: relative;
+      height: 86%;
+      max-height: 760px;
+      aspect-ratio: 9 / 16;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      will-change: transform;
+    }
+
+    .sl-popup-img {
+      height: 100%;
+      width: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 24px 36px rgba(11, 11, 11, 0.14));
+    }
+
+    .sl-pin {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      margin-left: -22px;
+      margin-top: -22px;
+      display: grid;
+      place-items: center;
+      transform: scale(0);
+      opacity: 0;
+      transition: transform 0.55s var(--ease-spring), opacity 0.35s ease;
+      z-index: 4;
+    }
+
+    .sl-popup.is-pins-ready .sl-pin {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .sl-popup.is-pins-ready .sl-pin:nth-child(2) { transition-delay: 0.08s; }
+    .sl-popup.is-pins-ready .sl-pin:nth-child(3) { transition-delay: 0.16s; }
+    .sl-popup.is-pins-ready .sl-pin:nth-child(4) { transition-delay: 0.24s; }
+
+    .sl-pin-core {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 4px 12px rgba(11, 11, 11, 0.24);
+      transition: background 0.25s ease, color 0.25s ease, transform 0.25s var(--ease-spring);
+    }
+
+    .sl-pin:hover .sl-pin-core {
+      background: var(--accent);
+      color: var(--ink);
+      transform: scale(1.12);
+    }
+
+    .sl-pin-ring {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(11, 11, 11, 0.45);
+      animation: pinRipple 2.2s ease-out infinite;
+      pointer-events: none;
+    }
+
+    .sl-pin-ring--2 {
+      animation-delay: 1.1s;
+    }
+
+    @keyframes pinRipple {
+      0%   { transform: scale(1); opacity: 0.7; }
+      100% { transform: scale(2.3); opacity: 0; }
+    }
+
+    .sl-pin-tip {
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 4px);
+      transform: translateX(-50%) translateY(6px);
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      color: var(--ink);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s var(--ease-main);
+      box-shadow: 0 8px 22px rgba(11, 11, 11, 0.1);
+    }
+
+    .sl-pin:hover .sl-pin-tip,
+    .sl-pin:focus-visible .sl-pin-tip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ============================================================
+       MOBILE BOTTOM SHEET (PHONES <= 749px)
+       ============================================================ */
+    .sl-sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1100;
+      background: rgba(11, 11, 11, 0.35);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    .sl-sheet-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .sl-sheet {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1101;
+      background: var(--bg);
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+      padding: 14px 20px 28px;
+      transform: translateY(105%);
+      transition: transform 0.45s var(--ease-sheet);
+      box-shadow: 0 -16px 40px rgba(11, 11, 11, 0.14);
+    }
+
+    .sl-sheet.is-open {
+      transform: translateY(0);
+    }
+
+    .sl-sheet-handle {
+      width: 40px;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--line);
+      margin: 0 auto 16px;
+    }
+
+    /* ============================================================
+       BAG DIALOG & SIZE GUIDE DIALOG (<dialog>)
+       ============================================================ */
+    dialog.sl-dialog {
+      margin: auto;
+      width: min(460px, calc(100vw - 28px));
+      max-height: min(84vh, 720px);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--bg);
+      color: var(--ink);
+      padding: 0;
+      box-shadow: 0 28px 80px rgba(11, 11, 11, 0.22);
+      overflow: hidden;
+    }
+
+    dialog.sl-dialog::backdrop {
+      background: rgba(11, 11, 11, 0.36);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .dlg-inner {
+      display: flex;
+      flex-direction: column;
+      max-height: min(84vh, 720px);
+    }
+
+    .dlg-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .dlg-title {
+      font-family: var(--font-head);
+      font-size: 19px;
+      font-weight: 500;
+    }
+
+    .dlg-close {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      transition: background 0.2s ease;
+    }
+
+    .dlg-close:hover {
+      background: rgba(11, 11, 11, 0.06);
+    }
+
+    .dlg-body {
+      padding: 16px 22px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .bag-empty {
+      padding: 40px 10px;
+      text-align: center;
+      color: var(--mute);
+      font-size: 13px;
+    }
+
+    .bag-item {
+      display: grid;
+      grid-template-columns: 62px minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .bag-item:last-child {
+      border-bottom: none;
+    }
+
+    .bag-item img {
+      width: 62px;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 6px;
+      background: rgba(11, 11, 11, 0.04);
+    }
+
+    .bag-item-name {
+      font-family: var(--font-head);
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 3px;
+    }
+
+    .bag-item-meta {
+      font-size: 11.5px;
+      color: var(--mute);
+    }
+
+    .bag-remove {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      color: var(--mute);
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    .bag-remove:hover {
+      color: var(--ink);
+      background: rgba(11, 11, 11, 0.06);
+    }
+
+    .dlg-foot {
+      padding: 16px 22px 20px;
+      border-top: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bag-sub-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .bag-note {
+      font-size: 11px;
+      color: var(--mute);
+      letter-spacing: 0.04em;
+    }
+
+    /* Size Guide Table */
+    .sg-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin-top: 8px;
+    }
+
+    .sg-table th, .sg-table td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+    }
+
+    .sg-table th {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mute);
+    }
+
+    /* Toast notification */
+    .sl-toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--bar-h) + 18px);
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink);
+      color: #fff;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      z-index: 1200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.35s var(--ease-main);
+      box-shadow: 0 12px 30px rgba(11, 11, 11, 0.22);
+    }
+
+    .sl-toast.is-show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ============================================================
+       7. FOOTER
+       ============================================================ */
+    footer.site-footer {
+      position: relative;
+      z-index: 20;
+      background: var(--bg);
+      padding: clamp(56px, 9vh, 110px) clamp(18px, 3.6vw, 48px) calc(var(--bar-h) + 28px);
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
+      gap: 40px;
+      padding-bottom: clamp(44px, 7vh, 80px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .footer-quote {
+      font-family: var(--font-head);
+      font-size: clamp(2rem, 4.6vw, 4.2rem);
+      font-weight: 400;
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+    }
+
+    .footer-studio {
+      margin-top: 18px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--mute);
+    }
+
+    .footer-connect {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      justify-self: end;
+    }
+
+    .footer-col-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--mute);
+      margin-bottom: 4px;
+    }
+
+    .footer-connect a {
+      font-family: var(--font-head);
+      font-size: 20px;
+      font-weight: 400;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      transition: color 0.25s ease, transform 0.25s var(--ease-main);
+    }
+
+    .footer-connect a:hover {
+      color: var(--accent);
+      transform: translateX(4px);
+    }
+
+    .footer-legal {
+      padding-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--mute);
+    }
+
+    .footer-legal-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .footer-dots {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .footer-dots span {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(11, 11, 11, 0.28);
+    }
+
+    .footer-dots span:first-child {
+      background: var(--accent);
+    }
+
+    /* ============================================================
+       RESPONSIVE: TABLET (<1100px) & PHONES (<=820px / <=749px)
+       ============================================================ */
+    @media (max-width: 1099px) {
+      .sl-shell {
+        grid-template-columns: 1fr;
+        height: auto;
+        max-height: none;
+        min-height: auto;
+      }
+
+      .sl-left {
+        min-height: 70svh;
+      }
+
+      .sl-stage {
+        min-height: 420px;
+        cursor: grab;
+      }
+
+      .sl-cursor {
+        display: none !important;
+      }
+
+      .sl-tick[aria-current="true"] {
+        width: 156px;
+      }
+
+      .sl-panel {
+        border-left: none;
+        border-top: 1px solid var(--line);
+      }
+
+      .sl-products {
+        overflow-y: visible;
+      }
+    }
+
+    @media (max-width: 820px) {
+      /* Keep the 3D scroll-orbiting Kairo canvas active on all screen sizes */
+      .stage-sticky {
+        display: block;
+      }
+
+      .stage-overlay-flow {
+        margin-top: -100svh;
+      }
+
+      .mobile-still-hero,
+      .mobile-still-story {
+        display: none;
+      }
+
+      .nav-center {
+        display: none;
+      }
+
+      .nav-pill-hero .pill-label {
+        display: none;
+      }
+
+      .nav-pill-hero {
+        padding: 0 7px;
+      }
+
+      .nav-shop-pill {
+        display: none;
+      }
+
+      #hero {
+        min-height: 100svh;
+        padding: calc(var(--nav-h) + 4px) 16px calc(var(--bar-h) + 18px);
+      }
+
+      .hero-wordmark {
+        font-size: clamp(1.5rem, 7.6vw, 3.1rem);
+        font-stretch: 100%;
+        letter-spacing: -0.02em !important;
+        text-align: center;
+      }
+
+      .hero-copy-row {
+        flex-direction: row;
+        align-items: flex-end;
+        background: none;
+        margin: auto 0 0;
+        padding: 0;
+      }
+
+      .hero-block {
+        font-size: 10px;
+        letter-spacing: 0.12em;
+      }
+
+      /* Keep sticky scroll story over the 3D character, with glass cards anchored cleanly at bottom */
+      #walk {
+        height: 220svh;
+      }
+
+      .walk-sticky {
+        position: sticky;
+        top: 0;
+        height: 100svh;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        padding: calc(var(--nav-h) + 16px) 16px calc(var(--bar-h) + 20px);
+        pointer-events: none;
+      }
+
+      .story-panel {
+        position: absolute;
+        left: 16px !important;
+        right: 16px !important;
+        top: auto !important;
+        bottom: calc(var(--bar-h) + 26px);
+        margin-top: 0 !important;
+        max-width: 520px;
+        margin-inline: auto;
+        background: rgba(233, 230, 225, 0.78);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 18px 20px;
+      }
+
+      .story-title {
+        font-size: clamp(1.35rem, 5.5vw, 1.9rem);
+        margin-bottom: 8px;
+      }
+
+      .story-body {
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      .walk-dashes {
+        left: 16px;
+        bottom: calc(var(--bar-h) + 12px);
+      }
+
+      .scroll-switch-btn {
+        display: none;
+      }
+
+      .bar-left .glass-pill {
+        padding: 0 14px;
+        font-size: 10px;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-connect {
+        justify-self: start;
+      }
+    }
+
+    @media (max-width: 749px) {
+      .sl-title {
+        font-size: 34px;
+      }
+
+      .sl-left {
+        padding: 18px 16px 16px;
+        min-height: 64svh;
+        max-width: 100%;
+      }
+
+      .sl-stage {
+        min-height: 360px;
+        max-width: 100%;
+      }
+
+      .sl-controls {
+        gap: 5px;
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .sl-icon-btn {
+        width: 34px;
+        height: 34px;
+        position: relative;
+      }
+
+      .sl-icon-btn::after {
+        content: "";
+        position: absolute;
+        inset: -5px;
+      }
+
+      .sl-ticks {
+        gap: 4px;
+        min-width: 0;
+        flex: 1 1 0%;
+      }
+
+      .sl-tick {
+        min-width: 24px;
+        width: 24px;
+        height: 38px;
+        padding: 0 3px;
+        align-items: center;
+      }
+
+      .sl-tick-top {
+        font-size: 10px;
+        gap: 5px;
+      }
+
+      .sl-tick[aria-current="true"] {
+        width: auto;
+        flex: 1 1 auto;
+        min-width: 84px;
+        max-width: 132px;
+        padding: 0 10px;
+        align-items: stretch;
+      }
+
+      .sl-panel-head {
+        padding: 18px 16px 14px;
+      }
+
+      .sl-products {
+        padding: 6px 14px;
+      }
+
+      .sl-bundle {
+        padding: 16px;
+      }
+
+      .bar-right .progress-dots {
+        display: none;
+      }
+    }
+
+    /* ============================================================
+       REDUCED MOTION
+       ============================================================ */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .fx-grain { animation: none; }
+      .stage-sticky { display: none; }
+      .stage-overlay-flow { margin-top: 0; }
+      .mobile-still-hero {
+        display: block;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 60% 34%;
+        z-index: 1;
+      }
+      #walk { height: auto; }
+      .walk-sticky {
+        position: relative;
+        height: auto;
+        flex-direction: column;
+        padding: 40px 24px;
+        gap: 28px;
+      }
+      .story-panel {
+        position: relative;
+        left: auto !important;
+        right: auto !important;
+        top: auto !important;
+        margin-top: 0 !important;
+        opacity: 1 !important;
+        transform: none !important;
+        max-width: 540px;
+      }
+      .sl-sweep, .sl-pin-ring { animation: none !important; }
+      .sl-popup .sl-pin { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Global Atmosphere -->
+  <div class="fx-grain" aria-hidden="true"></div>
+  <div class="fx-vignette" aria-hidden="true"></div>
+
+  <!-- 2. Preloader (Max 2.5s) -->
+  <div id="preloader" role="status" aria-label="Loading SNOWLINE Paris">
+    <div class="preloader-word" id="preloader-word" aria-hidden="true"></div>
+    <div class="preloader-bar-wrap">
+      <div class="preloader-bar" id="preloader-bar"></div>
+    </div>
+    <div class="preloader-meta">PARIS · WINTER '27</div>
+  </div>
+
+  <!-- 3. Fixed Top Navigation -->
+  <header class="top-nav">
+    <div class="nav-left">
+      <button type="button" class="glass-pill nav-pill-hero" id="btn-snow-drop" aria-label="Scroll to The Snow Drop story">
+        <span class="play-dot" aria-hidden="true">
+          <svg width="10" height="11" viewBox="0 0 10 11" fill="currentColor">
+            <path d="M1.8 1.2L9 5.5L1.8 9.8V1.2Z"/>
+          </svg>
+        </span>
+        <span class="pill-label">THE SNOW DROP</span>
+      </button>
+      <a href="#hero" class="nav-compact-logo" id="nav-compact-logo" aria-label="SNOWLINE Home">
+        SNOWLINE<sup>®</sup>
+      </a>
+    </div>
+
+    <div class="nav-center" aria-hidden="true">WINTER COLLECTION</div>
+
+    <div class="nav-right">
+      <a href="#collection" class="glass-pill glass-pill--text nav-pill-hero nav-shop-pill">
+        SHOP THE COLLECTION
+      </a>
+      <button type="button" class="bag-btn" id="open-bag-btn" aria-label="Open shopping bag">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 8h12l1 12H5L6 8Z"/>
+          <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+        </svg>
+        <span class="bag-count" id="bag-count">0</span>
+      </button>
+      <button type="button" class="menu-btn" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="menu-overlay">
+        <span class="menu-lines" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Full-Screen Frosted Glass Menu Overlay -->
+  <nav class="menu-overlay" id="menu-overlay" aria-label="Primary navigation" aria-hidden="true">
+    <ul class="menu-list">
+      <li>
+        <a href="#hero" class="menu-link" data-menu-target="#hero">
+          <span class="menu-num">01</span>
+          <span>The Drop</span>
+        </a>
+      </li>
+      <li>
+        <a href="#walk" class="menu-link" data-menu-target="#walk">
+          <span class="menu-num">02</span>
+          <span>Kairo</span>
+        </a>
+      </li>
+      <li>
+        <a href="#collection" class="menu-link" data-menu-target="#collection">
+          <span class="menu-num">03</span>
+          <span>Collection</span>
+        </a>
+      </li>
+    </ul>
+    <div class="menu-foot">
+      <span>SNOWLINE® PARIS</span>
+      <span>WINTER '27 · KRO-001</span>
+      <span>INTERACTIVE DEMO STORE</span>
+    </div>
+  </nav>
+
+  <!-- 4 & 5. Shared Scroll-Scrubbed 3D Video Stage + Hero + Story -->
+  <main id="main-content">
+    <div id="stage">
+      <!-- Sticky Desktop Canvas -->
+      <div class="stage-sticky" aria-hidden="true">
+        <canvas id="scene-canvas"></canvas>
+      </div>
+
+      <div class="stage-overlay-flow">
+        <!-- Hero Section -->
+        <section id="hero" aria-label="SNOWLINE Paris Hero">
+          <img src="assets/hero.webp" alt="Kairo wearing the SNOWLINE Winter '27 faux-fur coat" class="mobile-still-hero" width="1024" height="576" fetchpriority="high">
+
+          <div class="hero-wordmark-wrap">
+            <h1 class="hero-wordmark" id="hero-wordmark">SNOWLINE<sup>®</sup>PARIS</h1>
+          </div>
+
+          <div class="hero-copy-row">
+            <div class="hero-block hero-block--left" data-reveal>
+              <span>BUILT IN 3D,</span>
+              <span>WORN IN REAL LIFE</span>
+              <span class="dim">WINTER '27</span>
+              <span class="hero-serial">KRO-001. <span class="arrow">→</span></span>
+            </div>
+
+            <div class="hero-block hero-block--right" data-reveal>
+              <span>MEET KAIRO</span>
+              <span class="dim">01 FACE OF</span>
+              <span>THE SNOW DROP</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Story Section -->
+        <section id="walk" aria-label="Kairo 3D Story">
+          <div class="walk-sticky">
+            <!-- Phone still with soft blurred backdrop copy -->
+            <div class="mobile-still-story" aria-hidden="true">
+              <img src="assets/story.webp" alt="" class="story-bg-blur" width="1500" height="844" loading="lazy" decoding="async">
+              <img src="assets/story.webp" alt="Full body view of Kairo in the Snow Drop look" class="story-fg" width="1500" height="844" loading="lazy" decoding="async">
+            </div>
+
+            <article class="story-panel story-panel--1" id="story-panel-1">
+              <span class="story-index">01 /</span>
+              <h2 class="story-title">SOFT FUR, SHARP EDGES</h2>
+              <p class="story-body">
+                Kairo wears the <span class="hl">Snow Drop</span>: an oversized faux-fur coat, a heavy knit and wide pleated trousers. Made to be seen from every angle.
+              </p>
+            </article>
+
+            <article class="story-panel story-panel--2" id="story-panel-2">
+              <span class="story-index">02 /</span>
+              <h2 class="story-title">ONE LOOK, EVERY ANGLE</h2>
+              <p class="story-body">
+                Scroll to turn around him. Every piece is in the <span class="hl">collection</span> below.
+              </p>
+            </article>
+
+            <div class="walk-dashes" aria-hidden="true">
+              <div class="walk-dash"><div class="walk-dash-fill" id="walk-dash-1"></div></div>
+              <div class="walk-dash"><div class="walk-dash-fill" id="walk-dash-2"></div></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- 6. "Shop the Look." 3D Turning Ring Storefront -->
+    <shop-look id="collection"></shop-look>
+  </main>
+
+  <!-- 7. Editorial Footer -->
+  <footer class="site-footer" id="footer">
+    <div class="footer-top">
+      <div>
+        <p class="footer-quote">MADE FOR THE COLD,<br>STYLED FOR THE CITY.</p>
+        <p class="footer-studio">SNOWLINE Studio</p>
+      </div>
+      <div class="footer-connect">
+        <span class="footer-col-label">CONNECT</span>
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+        <a href="mailto:studio@snowline.paris">Contact ↗</a>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <span>© 2026 • SNOWLINE</span>
+      <div class="footer-legal-links">
+        <span>DEMO STORE</span>
+        <a href="#footer">TERMS &amp; CONDITIONS</a>
+        <a href="#footer">PRIVACY POLICY</a>
+        <span class="footer-dots" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 3. Fixed Bottom Bar -->
+  <aside class="bottom-bar" aria-label="Quick navigation bar">
+    <div class="bar-left">
+      <a href="#collection" class="glass-pill glass-pill--text">LOOKBOOK</a>
+      <button type="button" class="leopard-btn" id="leopard-next-btn" aria-label="Jump to next section">
+        <!-- Minimal custom SVG snow-leopard head (black silhouette, --accent eyes & spots) -->
+        <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M8.5 7.5C6.2 7.5 5 9.6 6.2 11.7L7.2 13.4C6.5 14.9 6.2 16.5 6.4 18.2C6.8 22.1 10.6 25.5 16 25.5C21.4 25.5 25.2 22.1 25.6 18.2C25.8 16.5 25.5 14.9 24.8 13.4L25.8 11.7C27 9.6 25.8 7.5 23.5 7.5C22.2 7.5 21 8.3 20.3 9.4C19 8.9 17.5 8.6 16 8.6C14.5 8.6 13 8.9 11.7 9.4C11 8.3 9.8 7.5 8.5 7.5Z" fill="#0b0b0b"/>
+          <!-- Ice-blue eyes -->
+          <ellipse cx="12.2" cy="15.8" rx="1.65" ry="1.15" fill="#7FB8D9"/>
+          <ellipse cx="19.8" cy="15.8" rx="1.65" ry="1.15" fill="#7FB8D9"/>
+          <!-- Ice-blue snow-leopard forehead & cheek spots -->
+          <circle cx="16" cy="11.8" r="1.05" fill="#7FB8D9"/>
+          <circle cx="13.2" cy="12.5" r="0.8" fill="#7FB8D9"/>
+          <circle cx="18.8" cy="12.5" r="0.8" fill="#7FB8D9"/>
+          <circle cx="9.6" cy="19.2" r="0.85" fill="#7FB8D9"/>
+          <circle cx="22.4" cy="19.2" r="0.85" fill="#7FB8D9"/>
+          <!-- Subtle nose -->
+          <path d="M14.6 19.6H17.4L16 21.1L14.6 19.6Z" fill="#e9e6e1"/>
+        </svg>
+      </button>
+    </div>
+
+    <button type="button" class="scroll-switch-btn" id="scroll-switch-btn" aria-label="Press to switch to next section">
+      <span>PRESS</span>
+      <span class="keycap">SCROLL</span>
+      <span>TO SWITCH</span>
+    </button>
+
+    <div class="bar-right">
+      <button type="button" class="size-guide-link" id="open-size-guide">SIZE GUIDE ↗</button>
+      <div class="progress-dots" id="progress-dots" role="tablist" aria-label="Section progress">
+        <button type="button" class="is-active" data-stop="0" aria-label="Hero"></button>
+        <button type="button" data-stop="1" aria-label="Story panel 1"></button>
+        <button type="button" data-stop="2" aria-label="Story panel 2"></button>
+        <button type="button" data-stop="3" aria-label="Shop the Look"></button>
+        <button type="button" data-stop="4" aria-label="Footer"></button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Bag Dialog (<dialog>) -->
+  <dialog class="sl-dialog" id="bag-dialog" aria-labelledby="bag-dialog-title">
+    <div class="dlg-inner">
+      <div class="dlg-head">
+        <h2 class="dlg-title" id="bag-dialog-title">Your Bag</h2>
+        <button type="button" class="dlg-close" id="close-bag-btn" aria-label="Close bag">✕</button>
+      </div>
+      <div class="dlg-body" id="bag-items-container"></div>
+      <div class="dlg-foot">
+        <div class="bag-sub-row">
+          <span>Subtotal</span>
+          <span id="bag-subtotal">€0</span>
+        </div>
+        <p class="bag-note">Demo store: no payment is collected.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Size Guide Dialog (<dialog>) -->
+  <dialog class="sl-dialog" id="size-guide-dialog" aria-labelledby="sg-title">
+    <div class="dlg-inner">
+      <div class="dlg-head">
+        <h2 class="dlg-title" id="sg-title">SNOWLINE® Size Guide</h2>
+        <button type="button" class="dlg-close" id="close-sg-btn" aria-label="Close size guide">✕</button>
+      </div>
+      <div class="dlg-body">
+        <p style="font-size:12.5px; color:var(--mute); margin-bottom:14px;">
+          All Winter '27 outerwear is cut with a relaxed, boxy Parisian silhouette. Take your normal size for the intended drape.
+        </p>
+        <table class="sg-table">
+          <thead>
+            <tr><th>Size</th><th>Chest (cm)</th><th>Waist (cm)</th><th>EU</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>S</td><td>92–97</td><td>76–81</td><td>46</td></tr>
+            <tr><td>M</td><td>98–103</td><td>82–87</td><td>48–50</td></tr>
+            <tr><td>L</td><td>104–110</td><td>88–94</td><td>52</td></tr>
+            <tr><td>XL</td><td>111–118</td><td>95–102</td><td>54</td></tr>
+          </tbody>
+        </table>
+        <table class="sg-table" style="margin-top:18px;">
+          <thead>
+            <tr><th>Footwear US</th><th>EU</th><th>UK</th><th>CM</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>US 7–8</td><td>40–41</td><td>6–7</td><td>25.5–26.3</td></tr>
+            <tr><td>US 9–10</td><td>42–43</td><td>8–9</td><td>27.0–27.8</td></tr>
+            <tr><td>US 11–12</td><td>44–45</td><td>10–11</td><td>28.5–29.4</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Mobile Size Picker Bottom Sheet -->
+  <div class="sl-sheet-backdrop" id="sl-sheet-backdrop"></div>
+  <div class="sl-sheet" id="sl-sheet" role="dialog" aria-modal="true" aria-labelledby="sl-sheet-title">
+    <div class="sl-sheet-handle" aria-hidden="true"></div>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+      <div>
+        <div style="font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:var(--mute);">SNOWLINE</div>
+        <div id="sl-sheet-title" style="font-family:var(--font-head); font-size:17px; font-weight:500;"></div>
+      </div>
+      <button type="button" class="dlg-close" id="sl-sheet-close" aria-label="Close size picker">✕</button>
+    </div>
+    <div class="sl-size-pills" id="sl-sheet-pills"></div>
+    <button type="button" class="sl-confirm-btn" id="sl-sheet-confirm" disabled>Add to bag</button>
+  </div>
+
+  <!-- Toast -->
+  <div class="sl-toast" id="sl-toast" role="status" aria-live="polite">Saved to your bag</div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const IS_MOBILE = () => window.innerWidth <= 820;
+      // Keep the 3D scroll-orbiting Kairo character active at every responsive width (only skip under reduced motion)
+      const USE_SCROLL_VIDEO = !REDUCED_MOTION;
+
+      /* ============================================================
+         PRELOADER (MAX 2.5s)
+         ============================================================ */
+      const preloaderEl = document.getElementById('preloader');
+      const preloaderWord = document.getElementById('preloader-word');
+      const preloaderBar = document.getElementById('preloader-bar');
+      const CACHE_KEY = 'snowline-video-cached-v1';
+      let preloaderDismissed = false;
+      let lenisInstance = null;
+
+      function dismissPreloader() {
+        if (preloaderDismissed) return;
+        preloaderDismissed = true;
+        preloaderBar.style.width = '100%';
+        preloaderEl.classList.add('is-hidden');
+        setTimeout(() => {
+          if (preloaderEl && preloaderEl.parentNode) preloaderEl.style.display = 'none';
+        }, 450);
+        runHeroReveal();
+      }
+
+      // Instant first paint: hero.webp (19 KB) renders immediately on canvas;
+      // never block LCP with a full-screen preloader overlay.
+      preloaderEl.style.display = 'none';
+      preloaderDismissed = true;
+      document.fonts.ready.then(() => {
+        fitHeroWordmark();
+        runHeroReveal();
+      });
+
+      function setLoaderProgress(pct) {
+        if (preloaderDismissed) return;
+        preloaderBar.style.width = `${Math.min(100, Math.max(4, pct))}%`;
+      }
+
+      /* ============================================================
+         HERO WORDMARK DYNAMIC LETTER-SPACING & OPENING REVEAL (WAAPI)
+         ============================================================ */
+      const heroWordmark = document.getElementById('hero-wordmark');
+      function fitHeroWordmark() {
+        if (!heroWordmark) return;
+        const wrap = heroWordmark.parentElement;
+        heroWordmark.style.fontSize = '';
+        if (IS_MOBILE()) {
+          heroWordmark.style.letterSpacing = '';
+          const avail = wrap.clientWidth;
+          const natural = heroWordmark.scrollWidth;
+          if (natural > avail && natural > 0) {
+            const curSize = parseFloat(getComputedStyle(heroWordmark).fontSize);
+            heroWordmark.style.fontSize = `${(curSize * (avail / natural) * 0.97).toFixed(1)}px`;
+          }
+          return;
+        }
+        heroWordmark.style.letterSpacing = '0px';
+        const avail = wrap.clientWidth;
+        const natural = heroWordmark.scrollWidth;
+        const textLen = heroWordmark.textContent.trim().length;
+        if (avail > natural && textLen > 1) {
+          const extra = (avail - natural) / (textLen - 1);
+          heroWordmark.style.letterSpacing = `${Math.min(extra, 28).toFixed(2)}px`;
+        } else if (natural > avail && natural > 0) {
+          const ratio = avail / natural;
+          const curSize = parseFloat(getComputedStyle(heroWordmark).fontSize);
+          heroWordmark.style.fontSize = `${(curSize * ratio * 0.99).toFixed(1)}px`;
+        }
+      }
+
+      let heroRevealed = false;
+      function runHeroReveal() {
+        if (heroRevealed || REDUCED_MOTION) return;
+        heroRevealed = true;
+        fitHeroWordmark();
+        const targets = [
+          heroWordmark,
+          ...document.querySelectorAll('#hero [data-reveal]')
+        ].filter(Boolean);
+
+        targets.forEach((el, idx) => {
+          el.animate(
+            [
+              { opacity: 0, transform: 'translateY(26px)' },
+              { opacity: 1, transform: 'translateY(0)' }
+            ],
+            {
+              duration: 900,
+              delay: 80 + idx * 110,
+              easing: 'cubic-bezier(.16, 1, .3, 1)',
+              fill: 'both'
+            }
+          );
+        });
+      }
+
+      document.fonts.ready.then(fitHeroWordmark);
+      window.addEventListener('resize', () => {
+        heroWordmark.style.fontSize = '';
+        fitHeroWordmark();
+      });
+
+      /* ============================================================
+         LENIS SMOOTH SCROLL (LAZY LOADED ON DESKTOP)
+         ============================================================ */
+      function loadScript(src) {
+        return new Promise((resolve, reject) => {
+          const s = document.createElement('script');
+          s.src = src;
+          s.async = true;
+          s.onload = resolve;
+          s.onerror = reject;
+          document.head.appendChild(s);
+        });
+      }
+
+      let lenisLoaded = false;
+      function initLenisOnce() {
+        if (lenisLoaded || !USE_SCROLL_VIDEO || IS_MOBILE()) return;
+        lenisLoaded = true;
+        loadScript('https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js')
+          .then(() => {
+            if (!window.Lenis) return;
+            lenisInstance = new window.Lenis({
+              lerp: 0.085,
+              smoothWheel: true
+            });
+            const raf = (time) => {
+              lenisInstance.raf(time);
+              requestAnimationFrame(raf);
+            };
+            requestAnimationFrame(raf);
+          })
+          .catch(() => {});
+      }
+
+      function scrollToTarget(elOrY) {
+        if (lenisInstance) {
+          lenisInstance.scrollTo(elOrY, { duration: 1.15 });
+        } else if (typeof elOrY === 'number') {
+          window.scrollTo({ top: elOrY, behavior: REDUCED_MOTION ? 'auto' : 'smooth' });
+        } else if (elOrY && elOrY.scrollIntoView) {
+          elOrY.scrollIntoView({ behavior: REDUCED_MOTION ? 'auto' : 'smooth' });
+        }
+      }
+
+      /* ============================================================
+         4. SCROLL-SCRUBBED 3D VIDEO STAGE (WebCodecs + mp4box.js)
+            LRU ImageBitmap cache (limit 56) + max 8 in-flight decodes
+            with graceful <video> fallback
+         ============================================================ */
+      const canvas = document.getElementById('scene-canvas');
+      const ctx = canvas.getContext('2d', { alpha: false });
+      const stageEl = document.getElementById('stage');
+
+      let targetFrameIdx = 0;
+      let lastDrawnFrameIdx = -1;
+      let totalFrames = 0;
+      let currentStageProg = 0;
+      let fallbackVideo = null;
+      let fallbackReady = false;
+      let redrawCurrentFrame = null;
+
+      function resizeCanvas() {
+        if (!USE_SCROLL_VIDEO) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        const maxW = 1920;
+        const targetW = Math.floor(window.innerWidth * dpr);
+        const scale = targetW > maxW ? maxW / targetW : 1;
+        canvas.width = Math.floor(targetW * scale);
+        canvas.height = Math.floor(window.innerHeight * dpr * scale);
+        lastDrawnFrameIdx = -1;
+        if (redrawCurrentFrame) redrawCurrentFrame();
+      }
+
+      function drawCover(source, srcW, srcH) {
+        if (!source || !srcW || !srcH) return;
+        const cw = canvas.width;
+        const ch = canvas.height;
+        const isPortrait = cw < ch;
+        // On portrait phones, pull the 3D character back (~22% smaller) so Kairo breathes cleanly under the wordmark
+        const scale = isPortrait
+          ? Math.max(cw / srcW, (ch / srcH) * 0.78)
+          : Math.max(cw / srcW, ch / srcH);
+        const dw = srcW * scale;
+        const dh = srcH * scale;
+        // On narrow/portrait viewports, smoothly track Kairo's focal X across the 360° orbit
+        // (0.62 at hero/front, 0.38 at mid-orbit left, 0.62 at full-body front) so he stays centered.
+        let dx = (cw - dw) * 0.5;
+        if (dw > cw + 2) {
+          const focusX = 0.50 + 0.12 * Math.cos(currentStageProg * Math.PI * 2);
+          dx = Math.min(0, Math.max(cw - dw, cw * 0.5 - dw * focusX));
+        }
+        const dy = isPortrait ? (ch - dh) : (ch - dh) * 0.5;
+        ctx.fillStyle = '#e9e6e1';
+        ctx.fillRect(0, 0, cw, ch);
+        // Seamlessly extend the top studio backdrop using the exact same horizontal slice (dx, dw)
+        if (dy > 0) {
+          ctx.drawImage(source, 0, 0, srcW, 4, dx, 0, dw, dy + 2);
+        }
+        ctx.drawImage(source, dx, dy, dw, dh);
+      }
+
+      // Draw hero.webp (19 KB) immediately on canvas for instant LCP, then boot
+      // WebCodecs + mp4box.js + Lenis on first user interaction (scroll/wheel/touch/pointer/key)
+      // so initial page load has zero video payload and minimal main-thread work.
+      const initialPoster = new Image();
+      initialPoster.fetchPriority = 'high';
+      initialPoster.src = 'assets/hero.webp';
+      initialPoster.onload = () => {
+        if (USE_SCROLL_VIDEO && lastDrawnFrameIdx < 0) {
+          resizeCanvas();
+          drawCover(initialPoster, initialPoster.naturalWidth, initialPoster.naturalHeight);
+        }
+      };
+      redrawCurrentFrame = () => {
+        if (initialPoster.complete && initialPoster.naturalWidth) {
+          drawCover(initialPoster, initialPoster.naturalWidth, initialPoster.naturalHeight);
+        }
+      };
+
+      async function initWebCodecsStage() {
+        const canWebCodecs = typeof VideoDecoder === 'function' && typeof EncodedVideoChunk === 'function';
+        if (!canWebCodecs) {
+          return initFallbackVideo();
+        }
+
+        try {
+          setLoaderProgress(15);
+          await loadScript('https://cdn.jsdelivr.net/npm/mp4box@0.5.2/dist/mp4box.all.min.js');
+          if (!window.MP4Box) throw new Error('MP4Box unavailable');
+
+          const res = await fetch('assets/kairo_1440.mp4');
+          if (!res.ok) throw new Error('Video fetch failed');
+
+          const contentLength = Number(res.headers.get('content-length')) || 0;
+          const reader = res.body && res.body.getReader ? res.body.getReader() : null;
+          let arrayBuffer;
+
+          if (reader && contentLength) {
+            const chunks = [];
+            let loaded = 0;
+            while (true) {
+              const { done, value } = await reader.read();
+              if (done) break;
+              chunks.push(value);
+              loaded += value.byteLength;
+              setLoaderProgress(15 + (loaded / contentLength) * 65);
+            }
+            const merged = new Uint8Array(loaded);
+            let offset = 0;
+            for (const c of chunks) {
+              merged.set(c, offset);
+              offset += c.byteLength;
+            }
+            arrayBuffer = merged.buffer;
+          } else {
+            arrayBuffer = await res.arrayBuffer();
+            setLoaderProgress(80);
+          }
+
+          const mp4boxfile = window.MP4Box.createFile();
+          const samples = [];
+          let videoTrack = null;
+          let decoderConfig = null;
+
+          await new Promise((resolve, reject) => {
+            mp4boxfile.onError = reject;
+            mp4boxfile.onReady = (info) => {
+              videoTrack = info.videoTracks[0];
+              if (!videoTrack) return reject(new Error('No video track'));
+
+              // Extract avcC / hvcC / av1C description box
+              let description;
+              try {
+                const trak = mp4boxfile.getTrackById(videoTrack.id);
+                for (const entry of trak.mdia.minf.stbl.stsd.entries) {
+                  const box = entry.avcC || entry.hvcC || entry.vpcC || entry.av1C;
+                  if (box) {
+                    const stream = new window.DataStream(undefined, 0, window.DataStream.BIG_ENDIAN);
+                    box.write(stream);
+                    description = new Uint8Array(stream.buffer, 8);
+                    break;
+                  }
+                }
+              } catch (_) {}
+
+              decoderConfig = {
+                codec: videoTrack.codec,
+                codedWidth: videoTrack.track_width,
+                codedHeight: videoTrack.track_height,
+                description
+              };
+
+              mp4boxfile.setExtractionOptions(videoTrack.id, null, { nbSamples: videoTrack.nb_samples || 10000 });
+              mp4boxfile.start();
+            };
+
+            mp4boxfile.onSamples = (id, user, newSamples) => {
+              for (const s of newSamples) samples.push(s);
+              if (videoTrack && samples.length >= videoTrack.nb_samples) {
+                resolve();
+              }
+            };
+
+            arrayBuffer.fileStart = 0;
+            mp4boxfile.appendBuffer(arrayBuffer);
+            mp4boxfile.flush();
+            setTimeout(() => {
+              if (samples.length > 0) resolve();
+              else reject(new Error('No samples extracted'));
+            }, 300);
+          });
+
+          const support = await VideoDecoder.isConfigSupported(decoderConfig);
+          if (!support.supported) throw new Error('Codec not supported by WebCodecs');
+
+          totalFrames = samples.length;
+          const tsToIdx = new Map();
+          let keyframeCount = 0;
+          samples.forEach((s, i) => {
+            if (s.is_sync) keyframeCount++;
+            const ts = Math.round((s.cts * 1e6) / s.timescale);
+            tsToIdx.set(ts, i);
+          });
+
+          // If the MP4 has very few keyframes (e.g. 1 keyframe for 241 frames),
+          // random-access GOP seeking would re-decode 100+ frames on every backward scroll.
+          // Instead, decode all frames ONCE sequentially and keep every 2nd frame (~121 bitmaps at 1024x576)
+          // for instant O(1) 60fps scrubbing in both directions with zero decode lag.
+          if (keyframeCount <= 4 && totalFrames <= 360) {
+            const STRIDE = totalFrames > 140 ? 2 : 1;
+            const slotCount = Math.ceil(totalFrames / STRIDE);
+            const preFrames = new Array(slotCount).fill(null);
+            let pendingBitmaps = 0;
+            let feedIdx = 0;
+
+            const bmpW = Math.min(1024, videoTrack.track_width || 1024);
+            const bmpH = Math.round(bmpW * ((videoTrack.track_height || 576) / (videoTrack.track_width || 1024)));
+
+            const drawBestPreFrame = (frameIdx) => {
+              const slot = Math.min(slotCount - 1, Math.max(0, Math.round(frameIdx / STRIDE)));
+              let bmp = preFrames[slot];
+              if (!bmp) {
+                for (let d = 1; d < slotCount; d++) {
+                  if (slot - d >= 0 && preFrames[slot - d]) { bmp = preFrames[slot - d]; break; }
+                  if (slot + d < slotCount && preFrames[slot + d]) { bmp = preFrames[slot + d]; break; }
+                }
+              }
+              if (bmp) {
+                drawCover(bmp, bmp.width, bmp.height);
+                lastDrawnFrameIdx = frameIdx;
+              }
+            };
+            redrawCurrentFrame = () => drawBestPreFrame(targetFrameIdx);
+
+            const decoder = new VideoDecoder({
+              output: (frame) => {
+                let idx = tsToIdx.get(frame.timestamp);
+                if (idx === undefined) idx = 0;
+                const keep = (idx % STRIDE === 0) || idx === totalFrames - 1;
+                if (keep) {
+                  const slot = Math.min(slotCount - 1, Math.round(idx / STRIDE));
+                  pendingBitmaps++;
+                  createImageBitmap(frame, { resizeWidth: bmpW, resizeHeight: bmpH, resizeQuality: 'low' })
+                    .then((bmp) => {
+                      preFrames[slot] = bmp;
+                      if (slot === 0) {
+                        drawBestPreFrame(targetFrameIdx);
+                        sessionStorage.setItem(CACHE_KEY, '1');
+                        setLoaderProgress(100);
+                        dismissPreloader();
+                      } else if (Math.round(targetFrameIdx / STRIDE) === slot) {
+                        drawBestPreFrame(targetFrameIdx);
+                      }
+                    })
+                    .catch(() => {})
+                    .finally(() => { pendingBitmaps--; });
+                }
+                frame.close();
+              },
+              error: () => initFallbackVideo()
+            });
+
+            decoder.configure(decoderConfig);
+
+            // Feed chunks in small non-blocking batches so UI stays responsive while pre-decoding
+            const feedBatch = () => {
+              if (decoder.state !== 'configured') return;
+              while (feedIdx < totalFrames && decoder.decodeQueueSize < 8 && pendingBitmaps < 8) {
+                const s = samples[feedIdx];
+                decoder.decode(new EncodedVideoChunk({
+                  type: s.is_sync ? 'key' : 'delta',
+                  timestamp: Math.round((s.cts * 1e6) / s.timescale),
+                  duration: Math.round((s.duration * 1e6) / s.timescale),
+                  data: s.data
+                }));
+                feedIdx++;
+              }
+              if (feedIdx < totalFrames) {
+                setTimeout(feedBatch, 4);
+              } else {
+                decoder.flush().then(() => {
+                  try { decoder.close(); } catch (_) {}
+                }).catch(() => {});
+              }
+            };
+            feedBatch();
+
+            const tick = () => {
+              if (lastDrawnFrameIdx !== targetFrameIdx) {
+                drawBestPreFrame(targetFrameIdx);
+              }
+              requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+            return;
+          }
+
+          // Multi-keyframe MP4 path: LRU ImageBitmap cache (limit 56 frames) + max 8 in-flight decodes
+          const CACHE_LIMIT = 56;
+          const MAX_IN_FLIGHT = 8;
+          const cache = new Map();
+          let inFlight = 0;
+          let decodeCursor = -1;
+          let wantedIdx = 0;
+
+          function cacheSet(idx, bitmap) {
+            if (cache.has(idx)) {
+              const old = cache.get(idx);
+              if (old && old !== bitmap) old.close();
+              cache.delete(idx);
+            }
+            cache.set(idx, bitmap);
+            while (cache.size > CACHE_LIMIT) {
+              const oldestKey = cache.keys().next().value;
+              const oldestBmp = cache.get(oldestKey);
+              cache.delete(oldestKey);
+              if (oldestBmp) oldestBmp.close();
+            }
+          }
+
+          function cacheGet(idx) {
+            if (!cache.has(idx)) return null;
+            const bmp = cache.get(idx);
+            cache.delete(idx);
+            cache.set(idx, bmp);
+            return bmp;
+          }
+
+          function nearestCached(idx) {
+            const exact = cacheGet(idx);
+            if (exact) return { idx, bmp: exact };
+            let bestIdx = -1;
+            let bestDist = Infinity;
+            for (const k of cache.keys()) {
+              const d = Math.abs(k - idx);
+              if (d < bestDist) {
+                bestDist = d;
+                bestIdx = k;
+              }
+            }
+            return bestIdx >= 0 ? { idx: bestIdx, bmp: cache.get(bestIdx) } : null;
+          }
+
+          const decoder = new VideoDecoder({
+            output: (frame) => {
+              inFlight = Math.max(0, inFlight - 1);
+              let idx = tsToIdx.get(frame.timestamp);
+              if (idx === undefined) {
+                // Find closest timestamp
+                let bestD = Infinity;
+                for (const [ts, i] of tsToIdx.entries()) {
+                  const d = Math.abs(ts - frame.timestamp);
+                  if (d < bestD) { bestD = d; idx = i; }
+                }
+              }
+              const shouldKeep = Math.abs(idx - wantedIdx) <= 28 || idx === 0;
+              if (shouldKeep) {
+                const bmpW = Math.min(1440, frame.displayWidth || 1440);
+                const bmpH = Math.round(bmpW * ((frame.displayHeight || 810) / (frame.displayWidth || 1440)));
+                createImageBitmap(frame, { resizeWidth: bmpW, resizeHeight: bmpH, resizeQuality: 'low' }).then((bmp) => {
+                  cacheSet(idx, bmp);
+                  if (idx === wantedIdx || lastDrawnFrameIdx < 0) {
+                    drawCover(bmp, bmp.width, bmp.height);
+                    lastDrawnFrameIdx = idx;
+                  }
+                  if (idx === 0) {
+                    sessionStorage.setItem(CACHE_KEY, '1');
+                    setLoaderProgress(100);
+                    dismissPreloader();
+                  }
+                }).catch(() => {});
+              }
+              frame.close();
+            },
+            error: () => {
+              initFallbackVideo();
+            }
+          });
+
+          decoder.configure(decoderConfig);
+
+          function findPrevKeyframe(idx) {
+            for (let i = idx; i >= 0; i--) {
+              if (samples[i].is_sync) return i;
+            }
+            return 0;
+          }
+
+          function requestFrame(idx) {
+            idx = Math.max(0, Math.min(totalFrames - 1, idx));
+            wantedIdx = idx;
+
+            const cached = cacheGet(idx);
+            if (cached) {
+              if (lastDrawnFrameIdx !== idx) {
+                drawCover(cached, cached.width, cached.height);
+                lastDrawnFrameIdx = idx;
+              }
+              return;
+            }
+
+            // Draw nearest cached frame immediately for silky scrubbing
+            const near = nearestCached(idx);
+            if (near && lastDrawnFrameIdx !== near.idx) {
+              drawCover(near.bmp, near.bmp.width, near.bmp.height);
+              lastDrawnFrameIdx = near.idx;
+            }
+
+            if (decoder.state !== 'configured' || inFlight >= MAX_IN_FLIGHT) return;
+
+            const keyIdx = findPrevKeyframe(idx);
+            let start = keyIdx;
+            if (decodeCursor >= keyIdx && decodeCursor < idx) {
+              start = decodeCursor + 1;
+            } else if (decodeCursor > idx) {
+              decodeCursor = keyIdx - 1;
+            }
+
+            let submitted = 0;
+            for (let i = start; i <= idx; i++) {
+              if (inFlight >= MAX_IN_FLIGHT || submitted >= 4) break;
+              const s = samples[i];
+              const chunk = new EncodedVideoChunk({
+                type: s.is_sync ? 'key' : 'delta',
+                timestamp: Math.round((s.cts * 1e6) / s.timescale),
+                duration: Math.round((s.duration * 1e6) / s.timescale),
+                data: s.data
+              });
+              inFlight++;
+              submitted++;
+              decoder.decode(chunk);
+              decodeCursor = i;
+            }
+          }
+
+          // Decode frame 0 immediately
+          requestFrame(0);
+          setLoaderProgress(92);
+
+          // Scrub loop driven by scroll progress (only works when frame needs decoding/drawing)
+          const tick = () => {
+            if (totalFrames > 0 && lastDrawnFrameIdx !== targetFrameIdx) {
+              requestFrame(targetFrameIdx);
+            }
+            requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+
+        } catch (err) {
+          initFallbackVideo();
+        }
+      }
+
+      function initFallbackVideo() {
+        if (fallbackVideo) return;
+        fallbackVideo = document.createElement('video');
+        fallbackVideo.src = 'assets/kairo_1440.mp4';
+        fallbackVideo.muted = true;
+        fallbackVideo.playsInline = true;
+        fallbackVideo.preload = 'auto';
+        fallbackVideo.addEventListener('loadeddata', () => {
+          fallbackReady = true;
+          sessionStorage.setItem(CACHE_KEY, '1');
+          drawCover(fallbackVideo, fallbackVideo.videoWidth, fallbackVideo.videoHeight);
+          dismissPreloader();
+        }, { once: true });
+        fallbackVideo.addEventListener('seeked', () => {
+          if (fallbackReady) {
+            drawCover(fallbackVideo, fallbackVideo.videoWidth, fallbackVideo.videoHeight);
+          }
+        });
+        fallbackVideo.load();
+      }
+
+      let videoStageBooted = false;
+      function bootVideoStage() {
+        if (videoStageBooted || !USE_SCROLL_VIDEO) return;
+        videoStageBooted = true;
+        initLenisOnce();
+        initWebCodecsStage();
+      }
+
+      if (USE_SCROLL_VIDEO) {
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        const triggerEvents = ['scroll', 'wheel', 'touchstart', 'pointerdown', 'keydown'];
+        const onFirstInteract = () => {
+          triggerEvents.forEach((ev) => window.removeEventListener(ev, onFirstInteract, { passive: true }));
+          bootVideoStage();
+        };
+        triggerEvents.forEach((ev) => window.addEventListener(ev, onFirstInteract, { passive: true, once: true }));
+      }
+
+      /* ============================================================
+         SCROLL PROGRESS: STAGE SCRUBBING, NAV STATE, STORY PANELS & DOTS
+         ============================================================ */
+      const heroEl = document.getElementById('hero');
+      const walkEl = document.getElementById('walk');
+      const collectionEl = document.getElementById('collection');
+      const footerEl = document.getElementById('footer');
+      const panel1 = document.getElementById('story-panel-1');
+      const panel2 = document.getElementById('story-panel-2');
+      const dash1 = document.getElementById('walk-dash-1');
+      const dash2 = document.getElementById('walk-dash-2');
+      const progressDotBtns = Array.from(document.querySelectorAll('#progress-dots button'));
+
+      // Cache layout metrics on load & resize to avoid forced reflows during scroll
+      let layoutMetrics = {
+        vh: window.innerHeight,
+        heroH: 900,
+        stageH: 3000,
+        walkTop: 900,
+        walkH: 2000,
+        stops: [0, 1200, 2000, 3000, 4000]
+      };
+
+      function refreshLayoutMetrics() {
+        const vh = window.innerHeight;
+        const heroH = heroEl.offsetHeight;
+        const stageH = stageEl.offsetHeight;
+        const walkTop = walkEl.offsetTop;
+        const walkH = walkEl.offsetHeight;
+        layoutMetrics = {
+          vh,
+          heroH,
+          stageH,
+          walkTop,
+          walkH,
+          stops: [
+            0,
+            walkTop + walkH * 0.16,
+            walkTop + walkH * 0.56,
+            collectionEl.offsetTop,
+            footerEl.offsetTop
+          ]
+        };
+      }
+
+      function getScrollStops() {
+        return layoutMetrics.stops;
+      }
+
+      let currentStopIdx = 0;
+      let scrollRafPending = false;
+
+      function updateOnScroll() {
+        scrollRafPending = false;
+        const y = window.scrollY;
+        const { vh, heroH, stageH, walkTop, walkH, stops } = layoutMetrics;
+
+        // 1. Top nav scrolled-past-hero state
+        const pastHero = y > heroH * 0.62;
+        document.body.classList.toggle('scrolled-past-hero', pastHero);
+
+        // 2. Stage video scrub progress (all viewports unless reduced motion)
+        if (USE_SCROLL_VIDEO) {
+          const maxStageScroll = Math.max(1, stageH - vh);
+          const stageProg = Math.min(1, Math.max(0, y / maxStageScroll));
+          currentStageProg = stageProg;
+          if (totalFrames > 0) {
+            targetFrameIdx = Math.round(stageProg * (totalFrames - 1));
+          } else if (fallbackReady && fallbackVideo && fallbackVideo.duration) {
+            const targetTime = stageProg * fallbackVideo.duration;
+            if (Math.abs(fallbackVideo.currentTime - targetTime) > 0.035) {
+              fallbackVideo.currentTime = targetTime;
+            }
+          }
+        }
+
+        // 3. Story panels & progress dashes (all viewports unless reduced motion)
+        if (!REDUCED_MOTION) {
+          const walkScrollable = Math.max(1, walkH - vh);
+          const walkProg = Math.min(1, Math.max(0, (y - walkTop) / walkScrollable));
+
+          const showP1 = walkProg >= 0.06 && walkProg <= 0.48;
+          const showP2 = walkProg >= 0.54 && walkProg <= 0.96;
+
+          panel1.classList.toggle('is-visible', showP1);
+          panel2.classList.toggle('is-visible', showP2);
+
+          const p1Fill = Math.min(1, Math.max(0, (walkProg - 0.05) / 0.44));
+          const p2Fill = Math.min(1, Math.max(0, (walkProg - 0.52) / 0.44));
+          dash1.style.transform = `scaleX(${p1Fill})`;
+          dash2.style.transform = `scaleX(${p2Fill})`;
+        }
+
+        // 4. Active progress dot
+        let active = 0;
+        for (let i = 0; i < stops.length; i++) {
+          if (y + vh * 0.35 >= stops[i]) active = i;
+        }
+        if (active !== currentStopIdx) {
+          currentStopIdx = active;
+          progressDotBtns.forEach((btn, idx) => {
+            btn.classList.toggle('is-active', idx === active);
+            btn.setAttribute('aria-current', idx === active ? 'true' : 'false');
+          });
+        }
+      }
+
+      refreshLayoutMetrics();
+      window.addEventListener('resize', () => {
+        refreshLayoutMetrics();
+        updateOnScroll();
+      });
+      window.addEventListener('scroll', () => {
+        if (!scrollRafPending) {
+          scrollRafPending = true;
+          requestAnimationFrame(updateOnScroll);
+        }
+      }, { passive: true });
+      updateOnScroll();
+
+      /* ============================================================
+         NAVIGATION, MENU OVERLAY, KEYBOARD SPACE SWITCH & DIALOGS
+         ============================================================ */
+      const menuToggle = document.getElementById('menu-toggle');
+      const menuOverlay = document.getElementById('menu-overlay');
+
+      function setMenuOpen(open) {
+        menuToggle.setAttribute('aria-expanded', String(open));
+        menuOverlay.classList.toggle('is-open', open);
+        menuOverlay.setAttribute('aria-hidden', String(!open));
+        document.body.style.overflow = open ? 'hidden' : '';
+      }
+
+      menuToggle.addEventListener('click', () => {
+        const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+        setMenuOpen(!isOpen);
+      });
+
+      document.querySelectorAll('[data-menu-target]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const sel = link.getAttribute('data-menu-target');
+          const el = document.querySelector(sel);
+          setMenuOpen(false);
+          if (el) setTimeout(() => scrollToTarget(el), 120);
+        });
+      });
+
+      document.getElementById('btn-snow-drop').addEventListener('click', () => {
+        scrollToTarget(walkEl);
+      });
+
+      function jumpNextStop() {
+        const stops = getScrollStops();
+        const nextIdx = (currentStopIdx + 1) % stops.length;
+        scrollToTarget(stops[nextIdx]);
+      }
+
+      document.getElementById('leopard-next-btn').addEventListener('click', jumpNextStop);
+      document.getElementById('scroll-switch-btn').addEventListener('click', jumpNextStop);
+
+      progressDotBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.stop);
+          const stops = getScrollStops();
+          if (stops[idx] !== undefined) scrollToTarget(stops[idx]);
+        });
+      });
+
+      // Space key cycles through hero, story panels, and #collection
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (menuToggle.getAttribute('aria-expanded') === 'true') setMenuOpen(false);
+          return;
+        }
+        if (e.code === 'Space') {
+          const tag = (document.activeElement && document.activeElement.tagName) || '';
+          const openDialog = document.querySelector('dialog[open]');
+          if (['INPUT', 'TEXTAREA', 'BUTTON', 'A', 'SELECT'].includes(tag) || openDialog) return;
+          e.preventDefault();
+          jumpNextStop();
+        }
+      });
+
+      // Size Guide Dialog
+      const sgDialog = document.getElementById('size-guide-dialog');
+      document.getElementById('open-size-guide').addEventListener('click', () => sgDialog.showModal());
+      document.getElementById('close-sg-btn').addEventListener('click', () => sgDialog.close());
+      sgDialog.addEventListener('click', (e) => {
+        if (e.target === sgDialog) sgDialog.close();
+      });
+
+      /* ============================================================
+         DEMO BAG STATE (localStorage: shoplook-bag-v1)
+         ============================================================ */
+      const BAG_STORAGE_KEY = 'shoplook-bag-v1';
+      const bagDialog = document.getElementById('bag-dialog');
+      const bagCountEl = document.getElementById('bag-count');
+      const bagItemsEl = document.getElementById('bag-items-container');
+      const bagSubtotalEl = document.getElementById('bag-subtotal');
+      const toastEl = document.getElementById('sl-toast');
+      let toastTimer = null;
+
+      function loadBag() {
+        try {
+          const raw = localStorage.getItem(BAG_STORAGE_KEY);
+          return raw ? JSON.parse(raw) : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      let bagItems = loadBag();
+
+      function saveBag() {
+        try {
+          localStorage.setItem(BAG_STORAGE_KEY, JSON.stringify(bagItems));
+        } catch (_) {}
+      }
+
+      function showToast(msg = 'Saved to your bag') {
+        toastEl.textContent = msg;
+        toastEl.classList.add('is-show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('is-show'), 2200);
+      }
+
+      function renderBagUI(bump = false) {
+        const totalQty = bagItems.reduce((acc, it) => acc + it.qty, 0);
+        bagCountEl.textContent = String(totalQty);
+        bagCountEl.classList.toggle('has-items', totalQty > 0);
+        if (bump) {
+          bagCountEl.classList.remove('is-bump');
+          void bagCountEl.offsetWidth;
+          bagCountEl.classList.add('is-bump');
+          setTimeout(() => bagCountEl.classList.remove('is-bump'), 360);
+        }
+
+        if (bagItems.length === 0) {
+          bagItemsEl.innerHTML = '<div class="bag-empty">Your bag is currently empty.<br>Explore the 3D ring to add pieces.</div>';
+          bagSubtotalEl.textContent = '€0';
+          return;
+        }
+
+        let subtotal = 0;
+        bagItemsEl.innerHTML = bagItems.map((item, idx) => {
+          subtotal += item.price * item.qty;
+          return `
+            <div class="bag-item">
+              <img src="${item.image}" alt="${item.name}" width="800" height="1000" loading="lazy" decoding="async">
+              <div>
+                <div class="bag-item-name">${item.name}</div>
+                <div class="bag-item-meta">Size ${item.size} · Qty ${item.qty} · €${item.price}</div>
+              </div>
+              <button type="button" class="bag-remove" data-remove-idx="${idx}" aria-label="Remove ${item.name}">×</button>
+            </div>
+          `;
+        }).join('');
+
+        bagSubtotalEl.textContent = `€${subtotal.toLocaleString('en-US')}`;
+      }
+
+      function addToBag(product, size, priceOverride = null) {
+        const unitPrice = priceOverride !== null ? priceOverride : product.price;
+        const existing = bagItems.find(it => it.id === product.id && it.size === size && it.price === unitPrice);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          bagItems.push({
+            id: product.id,
+            name: product.name,
+            price: unitPrice,
+            size,
+            qty: 1,
+            image: product.image
+          });
+        }
+        saveBag();
+        renderBagUI(true);
+        showToast('Saved to your bag');
+      }
+
+      bagItemsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-remove-idx]');
+        if (!btn) return;
+        const idx = Number(btn.dataset.removeIdx);
+        bagItems.splice(idx, 1);
+        saveBag();
+        renderBagUI(false);
+      });
+
+      document.getElementById('open-bag-btn').addEventListener('click', () => {
+        renderBagUI(false);
+        bagDialog.showModal();
+      });
+      document.getElementById('close-bag-btn').addEventListener('click', () => bagDialog.close());
+      bagDialog.addEventListener('click', (e) => {
+        if (e.target === bagDialog) bagDialog.close();
+      });
+      renderBagUI(false);
+
+      /* ============================================================
+         6. <shop-look> 3D TURNING RING STOREFRONT CUSTOM ELEMENT
+         ============================================================ */
+      const APPAREL_SIZES = ['S', 'M', 'L', 'XL'];
+      const SHOE_SIZES = ['US 7', 'US 8', 'US 9', 'US 10', 'US 11', 'US 12'];
+
+      const LOOKS = [
+        {
+          id: 'look-1',
+          num: '01',
+          name: 'Snow Drop',
+          image: 'assets/runway/look-1.webp',
+          products: [
+            { id: 'p-coat', name: 'Oversized Faux-Fur Coat', price: 890, image: 'assets/runway/p-coat.webp', type: 'apparel', pin: { x: 34, y: 34 } },
+            { id: 'p-trousers', name: 'Charcoal Pleated Wide Trousers', price: 340, image: 'assets/runway/p-trousers.webp', type: 'apparel', pin: { x: 56, y: 66 } },
+            { id: 'p-sneakers', name: 'Cream Sculpted Sneakers', price: 390, image: 'assets/runway/p-sneakers.webp', type: 'shoes', pin: { x: 40, y: 94 } }
+          ]
+        },
+        {
+          id: 'look-2',
+          num: '02',
+          name: 'Night Knit',
+          image: 'assets/runway/look-2.webp',
+          products: [
+            { id: 'p-knit', name: 'Heavy Ribbed Crew Knit', price: 360, image: 'assets/runway/p-knit.webp', type: 'apparel', pin: { x: 48, y: 34 } },
+            { id: 'p-trousers-2', name: 'Charcoal Pleated Wide Trousers', price: 340, image: 'assets/runway/p-trousers.webp', type: 'apparel', pin: { x: 44, y: 65 } },
+            { id: 'p-sneakers-2', name: 'Cream Sculpted Sneakers', price: 390, image: 'assets/runway/p-sneakers.webp', type: 'shoes', pin: { x: 56, y: 94 } }
+          ]
+        },
+        {
+          id: 'look-3',
+          num: '03',
+          name: 'Gold Resort',
+          image: 'assets/runway/look-3.webp',
+          products: [
+            { id: 'p-shirt', name: 'Baroque Printed Silk Shirt', price: 420, image: 'assets/runway/p-shirt.webp', type: 'apparel', pin: { x: 50, y: 34 } },
+            { id: 'p-cream-trousers', name: 'Ivory Pleated Tailored Trousers', price: 360, image: 'assets/runway/p-cream-trousers.webp', type: 'apparel', pin: { x: 42, y: 64 } },
+            { id: 'p-sneakers-3', name: 'Cream Leather Low-Tops', price: 390, image: 'assets/runway/p-sneakers.webp', type: 'shoes', pin: { x: 54, y: 94 } }
+          ]
+        },
+        {
+          id: 'look-4',
+          num: '04',
+          name: 'Ivory Suit',
+          image: 'assets/runway/look-4.webp',
+          products: [
+            { id: 'p-blazer', name: 'Structured Cream Wool Blazer', price: 680, image: 'assets/runway/p-blazer.webp', type: 'apparel', pin: { x: 30, y: 38 } },
+            { id: 'p-tee', name: 'Heavyweight Butter Knit Tee', price: 180, image: 'assets/runway/p-tee.webp', type: 'apparel', pin: { x: 45, y: 36 } },
+            { id: 'p-cream-trousers-4', name: 'Ivory Pleated Tailored Trousers', price: 360, image: 'assets/runway/p-cream-trousers.webp', type: 'apparel', pin: { x: 52, y: 69 } }
+          ]
+        },
+        {
+          id: 'look-5',
+          num: '05',
+          name: 'Polar Coat',
+          image: 'assets/runway/look-5.webp',
+          products: [
+            { id: 'p-overcoat', name: 'Double-Breasted Cashmere Overcoat', price: 1120, image: 'assets/runway/p-overcoat.webp', type: 'apparel', pin: { x: 36, y: 40 } },
+            { id: 'p-cream-trousers-5', name: 'Ivory Pleated Tailored Trousers', price: 360, image: 'assets/runway/p-cream-trousers.webp', type: 'apparel', pin: { x: 52, y: 66 } },
+            { id: 'p-boots', name: 'Lug-Sole Alpine Boots', price: 540, image: 'assets/runway/p-boots.webp', type: 'shoes', pin: { x: 68, y: 93 } }
+          ]
+        },
+        {
+          id: 'look-6',
+          num: '06',
+          name: 'Late Lobby',
+          image: 'assets/runway/look-6.webp',
+          products: [
+            { id: 'p-olive-knit', name: 'Textured Olive Waffle Knit', price: 390, image: 'assets/runway/p-olive-knit.webp', type: 'apparel', pin: { x: 54, y: 38 } },
+            { id: 'p-olive-trousers', name: 'Jacquard Olive Fleece Trousers', price: 350, image: 'assets/runway/p-olive-trousers.webp', type: 'apparel', pin: { x: 48, y: 67 } },
+            { id: 'p-lynx-boots', name: 'Suede Shearling Snow Boots', price: 480, image: 'assets/runway/p-lynx-boots.webp', type: 'shoes', pin: { x: 42, y: 90 } }
+          ]
+        }
+      ];
+
+      class ShopLookElement extends HTMLElement {
+        constructor() {
+          super();
+          this.pos = -1.15;      // First view turns in from -1.15 to 0
+          this.target = 0;
+          this.vel = 0;
+          this.activeIdx = 0;
+          this.hasEntered = false;
+          this.isVisible = false;
+
+          // Autoplay state
+          this.autoplayEnabled = !REDUCED_MOTION;
+          this.autoplayPermanentlyStopped = false;
+          this.isPanelHovered = false;
+          this.isDragging = false;
+          this.isPopupOpen = false;
+          this.autoplayElapsed = 0;
+          this.AUTOPLAY_MS = 5000;
+
+          // Selection state: productId -> selected size
+          this.selectedSizes = new Map();
+          this.openDrawerId = null;
+
+          // Feet detection offsets per look index (0..5)
+          this.feetShift = new Array(LOOKS.length).fill(0);
+
+          // Drag tracking
+          this.dragStartX = 0;
+          this.dragStartPos = 0;
+          this.dragMoved = false;
+          this.dragVelocity = 0;
+          this.lastDragX = 0;
+          this.lastDragTime = 0;
+          this.wheelAccum = 0;
+          this.wheelTimeout = null;
+        }
+
+        connectedCallback() {
+          this.renderSkeleton();
+          this.cacheRefs();
+          this.buildRingBodies();
+          this.feetDetected = false;
+          this.renderPanel(0);
+          this.bindEvents();
+          this.observeVisibility();
+          this.startLoop();
+        }
+
+        renderSkeleton() {
+          this.innerHTML = `
+            <div class="sr-only" aria-live="polite" id="sl-live-region"></div>
+            <div class="sl-shell">
+              <div class="sl-left">
+                <div class="sl-header">
+                  <h2 class="sl-title">Shop the Look.</h2>
+                  <p class="sl-subtitle">Six looks from the SNOWLINE winter drop. Drag to browse, tap a look to see the pieces.</p>
+                </div>
+
+                <div class="sl-stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="SNOWLINE 3D Lookbook Ring">
+                  <div class="sl-ring-layer"></div>
+                  <div class="sl-sweep" aria-hidden="true"></div>
+
+                  <!-- "View look" FLIP Popup -->
+                  <div class="sl-popup" aria-hidden="true">
+                    <span class="sl-popup-label"></span>
+                    <button type="button" class="sl-popup-close" aria-label="Close look detail">✕</button>
+                    <div class="sl-popup-figure">
+                      <img class="sl-popup-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="1080" height="1920">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="sl-controls">
+                  <button type="button" class="sl-icon-btn sl-prev" aria-label="Previous look">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>
+                  </button>
+
+                  <div class="sl-ticks" role="tablist" aria-label="Select look">
+                    ${LOOKS.map((lk, i) => `
+                      <button type="button" class="sl-tick" data-idx="${i}" aria-current="${i === 0 ? 'true' : 'false'}">
+                        <span class="sl-tick-top">
+                          <span class="sl-tick-num">${lk.num}</span>
+                          <span class="sl-tick-name">${lk.name}</span>
+                        </span>
+                        <span class="sl-tick-bar"><span class="sl-tick-fill"></span></span>
+                      </button>
+                    `).join('')}
+                  </div>
+
+                  <button type="button" class="sl-icon-btn sl-play-toggle" aria-label="Pause autoplay" aria-pressed="false">
+                    <svg class="ic-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                    <svg class="ic-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M7 4l13 8-13 8V4z"/></svg>
+                  </button>
+
+                  <button type="button" class="sl-icon-btn sl-next" aria-label="Next look">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18l6-6-6-6"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <aside class="sl-panel" aria-label="Products in this look">
+                <div class="sl-panel-head">
+                  <h3>In this look</h3>
+                  <span class="sl-panel-count">3 pieces</span>
+                </div>
+                <div class="sl-products"></div>
+                <div class="sl-bundle">
+                  <div class="sl-bundle-top">
+                    <div class="sl-bundle-copy">
+                      Complete the look
+                      <span>Bundle all 3 and save 10%</span>
+                    </div>
+                    <div class="sl-bundle-prices">
+                      <span class="sl-bundle-orig"></span>
+                      <span class="sl-bundle-disc"></span>
+                    </div>
+                  </div>
+                  <button type="button" class="sl-bundle-btn">Add full look to bag</button>
+                </div>
+              </aside>
+            </div>
+            <div class="sl-cursor" aria-hidden="true">DRAG</div>
+          `;
+        }
+
+        cacheRefs() {
+          this.liveRegion = this.querySelector('#sl-live-region');
+          this.stage = this.querySelector('.sl-stage');
+          this.ringLayer = this.querySelector('.sl-ring-layer');
+          this.sweepEl = this.querySelector('.sl-sweep');
+          this.cursorEl = this.querySelector('.sl-cursor');
+          this.panelEl = this.querySelector('.sl-panel');
+          this.productsEl = this.querySelector('.sl-products');
+          this.bundleOrigEl = this.querySelector('.sl-bundle-orig');
+          this.bundleDiscEl = this.querySelector('.sl-bundle-disc');
+          this.bundleBtn = this.querySelector('.sl-bundle-btn');
+          this.tickBtns = Array.from(this.querySelectorAll('.sl-tick'));
+          this.playBtn = this.querySelector('.sl-play-toggle');
+          this.popupEl = this.querySelector('.sl-popup');
+          this.popupLabel = this.querySelector('.sl-popup-label');
+          this.popupFigure = this.querySelector('.sl-popup-figure');
+          this.popupImg = this.querySelector('.sl-popup-img');
+          this.popupClose = this.querySelector('.sl-popup-close');
+
+          // Mobile bottom sheet refs
+          this.sheetBackdrop = document.getElementById('sl-sheet-backdrop');
+          this.sheetEl = document.getElementById('sl-sheet');
+          this.sheetTitle = document.getElementById('sl-sheet-title');
+          this.sheetPills = document.getElementById('sl-sheet-pills');
+          this.sheetConfirm = document.getElementById('sl-sheet-confirm');
+          this.sheetClose = document.getElementById('sl-sheet-close');
+          this.sheetProduct = null;
+        }
+
+        buildRingBodies() {
+          // 12 bodies on the ring (a mod 6) — lazy-loaded with explicit dimensions for zero CLS
+          this.bodies = [];
+          for (let i = 0; i < 12; i++) {
+            const lookIdx = i % LOOKS.length;
+            const look = LOOKS[lookIdx];
+            const el = document.createElement('div');
+            el.className = 'sl-body';
+            el.dataset.slot = String(i);
+            el.dataset.look = String(lookIdx);
+            el.innerHTML = `
+              <img class="sl-body-img" src="${look.image}" alt="${look.num} ${look.name}" width="1080" height="1920" draggable="false" loading="lazy" decoding="async">
+              <div class="sl-shadow" aria-hidden="true"></div>
+            `;
+            this.ringLayer.appendChild(el);
+            this.bodies.push({ el, slot: i, lookIdx });
+          }
+        }
+
+        detectAllFeet() {
+          LOOKS.forEach((look, idx) => {
+            const img = new Image();
+            img.crossOrigin = 'anonymous';
+            img.onload = () => {
+              try {
+                const w = 48;
+                const h = Math.max(48, Math.round(48 * (img.naturalHeight / img.naturalWidth)));
+                const c = document.createElement('canvas');
+                c.width = w;
+                c.height = h;
+                const g = c.getContext('2d');
+                g.drawImage(img, 0, 0, w, h);
+                const data = g.getImageData(0, 0, w, h).data;
+                let lastRow = h - 1;
+                outer: for (let y = h - 1; y >= 0; y--) {
+                  for (let x = 0; x < w; x++) {
+                    if (data[(y * w + x) * 4 + 3] > 40) {
+                      lastRow = y;
+                      break outer;
+                    }
+                  }
+                }
+                this.feetShift[idx] = Math.min(0.4, (h - 1 - lastRow) / h);
+              } catch (_) {
+                this.feetShift[idx] = 0;
+              }
+            };
+            img.src = look.image;
+          });
+        }
+
+        mod6(n) {
+          return ((n % LOOKS.length) + LOOKS.length) % LOOKS.length;
+        }
+
+        goTo(targetStep, triggerSweep = true) {
+          const prevLook = this.mod6(Math.round(this.target));
+          this.target = Math.round(targetStep);
+          const nextLook = this.mod6(this.target);
+          this.autoplayElapsed = 0;
+
+          if (REDUCED_MOTION) {
+            this.pos = this.target;
+            this.vel = 0;
+          }
+
+          if (nextLook !== prevLook || nextLook !== this.activeIdx) {
+            this.activeIdx = nextLook;
+            this.openDrawerId = null;
+            this.renderPanel(nextLook);
+            this.updateTicks();
+            if (triggerSweep && !REDUCED_MOTION) this.triggerLightSweep();
+            this.liveRegion.textContent = `Look ${LOOKS[nextLook].num}: ${LOOKS[nextLook].name}`;
+          }
+        }
+
+        stepBy(delta) {
+          this.goTo(this.target + delta);
+        }
+
+        jumpToLook(lookIdx) {
+          const cur = Math.round(this.target);
+          const curMod = this.mod6(cur);
+          let diff = lookIdx - curMod;
+          if (diff > 3) diff -= 6;
+          if (diff < -3) diff += 6;
+          this.goTo(cur + diff);
+        }
+
+        triggerLightSweep() {
+          this.sweepEl.classList.remove('is-sweeping');
+          void this.sweepEl.offsetWidth;
+          this.sweepEl.classList.add('is-sweeping');
+        }
+
+        stopAutoplayPermanently() {
+          this.autoplayPermanentlyStopped = true;
+          this.autoplayEnabled = false;
+          this.updatePlayButton();
+        }
+
+        updatePlayButton() {
+          const icPause = this.playBtn.querySelector('.ic-pause');
+          const icPlay = this.playBtn.querySelector('.ic-play');
+          const playing = this.autoplayEnabled && !this.autoplayPermanentlyStopped;
+          icPause.style.display = playing ? '' : 'none';
+          icPlay.style.display = playing ? 'none' : '';
+          this.playBtn.setAttribute('aria-label', playing ? 'Pause autoplay' : 'Play autoplay');
+          this.playBtn.setAttribute('aria-pressed', String(!playing));
+        }
+
+        updateTicks() {
+          this.tickBtns.forEach((btn, i) => {
+            const active = i === this.activeIdx;
+            btn.setAttribute('aria-current', active ? 'true' : 'false');
+            const fill = btn.querySelector('.sl-tick-fill');
+            if (!active) fill.style.width = '0%';
+          });
+        }
+
+        renderPanel(lookIdx) {
+          const look = LOOKS[lookIdx];
+          const sum = look.products.reduce((a, p) => a + p.price, 0);
+          const disc = Math.round(sum * 0.9);
+          this.bundleOrigEl.textContent = `€${sum.toLocaleString('en-US')}`;
+          this.bundleDiscEl.textContent = `€${disc.toLocaleString('en-US')}`;
+
+          this.productsEl.innerHTML = look.products.map((prod, idx) => {
+            const sizes = prod.type === 'shoes' ? SHOE_SIZES : APPAREL_SIZES;
+            const chosen = this.selectedSizes.get(prod.id) || '';
+            const isOpen = this.openDrawerId === prod.id;
+            return `
+              <div class="sl-prod-row" data-prod-id="${prod.id}">
+                <div class="sl-prod-main">
+                  <div class="sl-thumb">
+                    <img src="${prod.image}" alt="${prod.name}" width="800" height="1000" loading="lazy" decoding="async">
+                    <span class="sl-badge">${idx + 1}</span>
+                  </div>
+                  <div class="sl-prod-info">
+                    <span class="sl-prod-brand">SNOWLINE</span>
+                    <span class="sl-prod-name">${prod.name}</span>
+                    <span class="sl-prod-price">€${prod.price}</span>
+                  </div>
+                  <button type="button" class="sl-add-trigger" data-toggle-size="${prod.id}" aria-label="Select size for ${prod.name}" aria-expanded="${isOpen}">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                  </button>
+                </div>
+                <div class="sl-size-drawer ${isOpen ? 'is-open' : ''}" data-drawer="${prod.id}">
+                  <div class="sl-size-label">
+                    <span>Select Size</span>
+                    <span>${chosen || ''}</span>
+                  </div>
+                  <div class="sl-size-pills">
+                    ${sizes.map(sz => `
+                      <button type="button" class="sl-size-pill ${chosen === sz ? 'is-selected' : ''}" data-pick-size="${prod.id}" data-size="${sz}">${sz}</button>
+                    `).join('')}
+                  </div>
+                  <button type="button" class="sl-confirm-btn" data-confirm-add="${prod.id}" ${chosen ? '' : 'disabled'}>Add to bag</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        openMobileSheet(prod) {
+          this.sheetProduct = prod;
+          this.sheetTitle.textContent = `${prod.name} — €${prod.price}`;
+          const sizes = prod.type === 'shoes' ? SHOE_SIZES : APPAREL_SIZES;
+          const chosen = this.selectedSizes.get(prod.id) || '';
+          this.sheetPills.innerHTML = sizes.map(sz => `
+            <button type="button" class="sl-size-pill ${chosen === sz ? 'is-selected' : ''}" data-sheet-size="${sz}">${sz}</button>
+          `).join('');
+          this.sheetConfirm.disabled = !chosen;
+          this.sheetBackdrop.classList.add('is-open');
+          this.sheetEl.classList.add('is-open');
+        }
+
+        closeMobileSheet() {
+          this.sheetBackdrop.classList.remove('is-open');
+          this.sheetEl.classList.remove('is-open');
+          this.sheetProduct = null;
+        }
+
+        animateAddTrigger(prodId, onDone) {
+          const btn = this.productsEl.querySelector(`[data-toggle-size="${prodId}"]`);
+          if (!btn) { onDone(); return; }
+          btn.classList.add('is-loading');
+          btn.innerHTML = '<span class="sl-spinner"></span>';
+          setTimeout(() => {
+            btn.classList.remove('is-loading');
+            btn.classList.add('is-added');
+            btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg>';
+            onDone();
+            setTimeout(() => {
+              btn.classList.remove('is-added');
+              btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>';
+            }, 1300);
+          }, 340);
+        }
+
+        /* "View look" FLIP Popup (0.95s) */
+        openPopup(sourceBodyEl) {
+          const look = LOOKS[this.activeIdx];
+          this.isPopupOpen = true;
+          this.popupLabel.textContent = `${look.num} · ${look.name}`;
+          this.popupImg.src = look.image;
+          this.popupImg.alt = `${look.num} ${look.name}`;
+
+          // Clear old pins & add 3 new spring-animated pins
+          this.popupFigure.querySelectorAll('.sl-pin').forEach(p => p.remove());
+          look.products.forEach((prod, idx) => {
+            const pin = document.createElement('button');
+            pin.type = 'button';
+            pin.className = 'sl-pin';
+            pin.style.left = `${prod.pin.x}%`;
+            pin.style.top = `${prod.pin.y}%`;
+            pin.setAttribute('aria-label', `Highlight ${prod.name}`);
+            pin.innerHTML = `
+              <span class="sl-pin-ring"></span>
+              <span class="sl-pin-ring sl-pin-ring--2"></span>
+              <span class="sl-pin-core">${idx + 1}</span>
+              <span class="sl-pin-tip">${prod.name} · €${prod.price}</span>
+            `;
+            pin.addEventListener('click', (e) => {
+              e.stopPropagation();
+              this.highlightProduct(prod.id);
+            });
+            this.popupFigure.appendChild(pin);
+          });
+
+          const firstRect = sourceBodyEl ? sourceBodyEl.getBoundingClientRect() : null;
+          this.popupEl.classList.add('is-open');
+          this.popupEl.setAttribute('aria-hidden', 'false');
+
+          if (!REDUCED_MOTION && firstRect && firstRect.width > 0) {
+            const lastRect = this.popupFigure.getBoundingClientRect();
+            const dx = (firstRect.left + firstRect.width / 2) - (lastRect.left + lastRect.width / 2);
+            const dy = (firstRect.top + firstRect.height / 2) - (lastRect.top + lastRect.height / 2);
+            const sx = firstRect.width / lastRect.width;
+            const sy = firstRect.height / lastRect.height;
+
+            this.popupFigure.animate(
+              [
+                { transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})` },
+                { transform: 'translate(0, 0) scale(1, 1)' }
+              ],
+              { duration: 950, easing: 'cubic-bezier(.16, 1, .3, 1)' }
+            );
+            setTimeout(() => this.popupEl.classList.add('is-pins-ready'), 360);
+          } else {
+            this.popupEl.classList.add('is-pins-ready');
+          }
+        }
+
+        closePopup() {
+          this.isPopupOpen = false;
+          this.popupEl.classList.remove('is-pins-ready');
+          this.popupEl.classList.remove('is-open');
+          this.popupEl.setAttribute('aria-hidden', 'true');
+        }
+
+        highlightProduct(prodId) {
+          const row = this.productsEl.querySelector(`[data-prod-id="${prodId}"]`);
+          if (!row) return;
+          row.scrollIntoView({ behavior: REDUCED_MOTION ? 'auto' : 'smooth', block: 'nearest' });
+          row.classList.add('is-highlighted');
+          setTimeout(() => row.classList.remove('is-highlighted'), 1600);
+          if (window.innerWidth < 1100) {
+            this.closePopup();
+          }
+        }
+
+        bindEvents() {
+          // Prev / Next / Play / Ticks
+          this.querySelector('.sl-prev').addEventListener('click', () => this.stepBy(-1));
+          this.querySelector('.sl-next').addEventListener('click', () => this.stepBy(1));
+          this.playBtn.addEventListener('click', () => {
+            if (REDUCED_MOTION) return;
+            this.autoplayPermanentlyStopped = false;
+            this.autoplayEnabled = !this.autoplayEnabled;
+            this.autoplayElapsed = 0;
+            this.updatePlayButton();
+          });
+
+          this.tickBtns.forEach((btn) => {
+            btn.addEventListener('click', () => this.jumpToLook(Number(btn.dataset.idx)));
+          });
+
+          // Panel hover pauses autoplay
+          this.panelEl.addEventListener('mouseenter', () => { this.isPanelHovered = true; });
+          this.panelEl.addEventListener('mouseleave', () => { this.isPanelHovered = false; });
+
+          // Product panel clicks
+          this.productsEl.addEventListener('click', (e) => {
+            const toggleBtn = e.target.closest('[data-toggle-size]');
+            if (toggleBtn) {
+              this.stopAutoplayPermanently();
+              const prodId = toggleBtn.dataset.toggleSize;
+              const prod = LOOKS[this.activeIdx].products.find(p => p.id === prodId);
+              if (window.innerWidth <= 749 && prod) {
+                this.openMobileSheet(prod);
+              } else {
+                this.openDrawerId = this.openDrawerId === prodId ? null : prodId;
+                this.renderPanel(this.activeIdx);
+              }
+              return;
+            }
+
+            const sizeBtn = e.target.closest('[data-pick-size]');
+            if (sizeBtn) {
+              this.stopAutoplayPermanently();
+              const prodId = sizeBtn.dataset.pickSize;
+              const sz = sizeBtn.dataset.size;
+              this.selectedSizes.set(prodId, sz);
+              this.renderPanel(this.activeIdx);
+              return;
+            }
+
+            const confirmBtn = e.target.closest('[data-confirm-add]');
+            if (confirmBtn) {
+              this.stopAutoplayPermanently();
+              const prodId = confirmBtn.dataset.confirmAdd;
+              const prod = LOOKS[this.activeIdx].products.find(p => p.id === prodId);
+              const sz = this.selectedSizes.get(prodId);
+              if (!prod || !sz) return;
+              this.openDrawerId = null;
+              this.renderPanel(this.activeIdx);
+              this.animateAddTrigger(prodId, () => addToBag(prod, sz));
+            }
+          });
+
+          // Mobile bottom sheet events
+          this.sheetPills.addEventListener('click', (e) => {
+            const pill = e.target.closest('[data-sheet-size]');
+            if (!pill || !this.sheetProduct) return;
+            const sz = pill.dataset.sheetSize;
+            this.selectedSizes.set(this.sheetProduct.id, sz);
+            this.sheetPills.querySelectorAll('.sl-size-pill').forEach(b => {
+              b.classList.toggle('is-selected', b === pill);
+            });
+            this.sheetConfirm.disabled = false;
+          });
+
+          this.sheetConfirm.addEventListener('click', () => {
+            if (!this.sheetProduct) return;
+            const sz = this.selectedSizes.get(this.sheetProduct.id);
+            if (!sz) return;
+            const prod = this.sheetProduct;
+            this.closeMobileSheet();
+            this.animateAddTrigger(prod.id, () => addToBag(prod, sz));
+          });
+
+          this.sheetClose.addEventListener('click', () => this.closeMobileSheet());
+          this.sheetBackdrop.addEventListener('click', () => this.closeMobileSheet());
+
+          // Bundle "Add full look to bag"
+          this.bundleBtn.addEventListener('click', () => {
+            this.stopAutoplayPermanently();
+            const look = LOOKS[this.activeIdx];
+            const missing = look.products.find(p => !this.selectedSizes.get(p.id));
+            if (missing) {
+              if (window.innerWidth <= 749) {
+                this.openMobileSheet(missing);
+              } else {
+                this.openDrawerId = missing.id;
+                this.renderPanel(this.activeIdx);
+                this.highlightProduct(missing.id);
+              }
+              showToast(`Select a size for ${missing.name}`);
+              return;
+            }
+            look.products.forEach((p) => {
+              addToBag(p, this.selectedSizes.get(p.id), Math.round(p.price * 0.9));
+            });
+            showToast('Full look (10% off) added to bag');
+          });
+
+          // Popup close
+          this.popupClose.addEventListener('click', () => this.closePopup());
+          this.popupEl.addEventListener('click', (e) => {
+            if (e.target === this.popupEl) this.closePopup();
+          });
+
+          // Keyboard ArrowLeft / ArrowRight / Escape
+          window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && this.isPopupOpen) {
+              this.closePopup();
+              return;
+            }
+            if (!this.isVisible || this.isPopupOpen) return;
+            if (e.key === 'ArrowLeft') { e.preventDefault(); this.stepBy(-1); }
+            if (e.key === 'ArrowRight') { e.preventDefault(); this.stepBy(1); }
+          });
+
+          // Drag / Flick momentum (max 2 looks/flick)
+          this.downBodyEl = null;
+          this.stage.addEventListener('pointerdown', (e) => {
+            if (this.isPopupOpen || e.target.closest('button')) return;
+            this.isDragging = true;
+            this.dragMoved = false;
+            this.downBodyEl = e.target.closest('.sl-body');
+            this.dragStartX = e.clientX;
+            this.dragStartPos = this.pos;
+            this.lastDragX = e.clientX;
+            this.lastDragTime = performance.now();
+            this.dragVelocity = 0;
+            this.stage.classList.add('is-dragging');
+            try { this.stage.setPointerCapture(e.pointerId); } catch (_) {}
+          });
+
+          this.stage.addEventListener('pointermove', (e) => {
+            // Update custom desktop cursor
+            if (window.innerWidth >= 1100 && !this.isPopupOpen) {
+              this.cursorEl.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%)`;
+              this.cursorEl.classList.add('is-visible');
+              const overBtn = Boolean(e.target.closest('button'));
+              const bodyEl = e.target.closest('.sl-body');
+              const isFront = bodyEl && Number(bodyEl.dataset.look) === this.activeIdx && Number(bodyEl.style.zIndex) > 980;
+              this.cursorEl.classList.toggle('is-dot', overBtn);
+              this.cursorEl.classList.toggle('is-view', !overBtn && isFront && !this.isDragging);
+              this.cursorEl.textContent = overBtn ? '' : (isFront && !this.isDragging ? 'VIEW' : 'DRAG');
+            }
+
+            if (!this.isDragging) return;
+            const dx = e.clientX - this.dragStartX;
+            if (Math.abs(dx) > 6) this.dragMoved = true;
+
+            const pxPerStep = Math.max(150, this.stage.clientWidth * 0.28);
+            this.pos = this.dragStartPos - dx / pxPerStep;
+            this.target = this.pos;
+
+            const now = performance.now();
+            const dt = Math.max(1, now - this.lastDragTime);
+            this.dragVelocity = -(e.clientX - this.lastDragX) / pxPerStep / (dt / 1000);
+            this.lastDragX = e.clientX;
+            this.lastDragTime = now;
+          });
+
+          const endDrag = (e) => {
+            if (!this.isDragging) return;
+            this.isDragging = false;
+            this.stage.classList.remove('is-dragging');
+
+            if (!this.dragMoved) {
+              // Tap / click on a body (pointerCapture retargets pointerup to this.stage, so use downBodyEl)
+              const hitEl = this.downBodyEl || (document.elementFromPoint(e.clientX, e.clientY)?.closest('.sl-body'));
+              this.downBodyEl = null;
+              if (hitEl) {
+                const clickedLook = Number(hitEl.dataset.look);
+                const z = Number(hitEl.style.zIndex) || 0;
+                if (clickedLook === this.activeIdx && z > 950) {
+                  this.openPopup(hitEl);
+                } else {
+                  this.jumpToLook(clickedLook);
+                }
+              }
+              return;
+            }
+            this.downBodyEl = null;
+
+            // Flick momentum capped at max 2 looks
+            const flickSteps = Math.max(-2, Math.min(2, Math.round(this.dragVelocity * 0.24)));
+            const baseSnap = Math.round(this.pos);
+            const snapped = Math.abs(this.pos - this.dragStartPos) < 0.15 && flickSteps !== 0
+              ? Math.round(this.dragStartPos) + flickSteps
+              : baseSnap + Math.max(-2, Math.min(2, flickSteps));
+            const clamped = Math.round(this.dragStartPos) + Math.max(-2, Math.min(2, snapped - Math.round(this.dragStartPos)));
+            this.goTo(clamped);
+          };
+
+          this.stage.addEventListener('pointerup', endDrag);
+          this.stage.addEventListener('pointercancel', endDrag);
+          this.stage.addEventListener('pointerleave', () => {
+            this.cursorEl.classList.remove('is-visible');
+          });
+
+          // Horizontal trackpad scroll
+          this.stage.addEventListener('wheel', (e) => {
+            if (this.isPopupOpen) return;
+            if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 4) {
+              e.preventDefault();
+              this.wheelAccum += e.deltaX;
+              if (Math.abs(this.wheelAccum) > 70) {
+                this.stepBy(this.wheelAccum > 0 ? 1 : -1);
+                this.wheelAccum = 0;
+              }
+              clearTimeout(this.wheelTimeout);
+              this.wheelTimeout = setTimeout(() => { this.wheelAccum = 0; }, 180);
+            }
+          }, { passive: false });
+        }
+
+        observeVisibility() {
+          const io = new IntersectionObserver((entries) => {
+            for (const entry of entries) {
+              this.isVisible = entry.isIntersecting;
+              if (entry.isIntersecting) {
+                if (!this.feetDetected) {
+                  this.feetDetected = true;
+                  this.detectAllFeet();
+                }
+                if (!this.hasEntered) {
+                  this.hasEntered = true;
+                  // First view turns in from -1.15 steps to 0
+                  if (REDUCED_MOTION) {
+                    this.pos = 0;
+                    this.target = 0;
+                  } else {
+                    this.pos = -1.15;
+                    this.target = 0;
+                  }
+                }
+              }
+            }
+          }, { rootMargin: '300px 0px', threshold: 0.05 });
+          io.observe(this);
+        }
+
+        startLoop() {
+          let lastTime = performance.now();
+          let lastLayoutPos = NaN;
+          let lastStageW = 0;
+          let lastStageH = 0;
+          const STIFFNESS = 95;
+          const DAMPING = 19.49;
+          const SETTLE = 0.0005;
+
+          const frame = (now) => {
+            const dt = Math.min(0.05, (now - lastTime) / 1000);
+            lastTime = now;
+
+            // Skip all 3D ring math & DOM writes when <shop-look> is off-screen
+            if (!this.isVisible) {
+              requestAnimationFrame(frame);
+              return;
+            }
+
+            // Critically damped spring (3 sub-steps/frame)
+            if (!this.isDragging) {
+              if (REDUCED_MOTION) {
+                this.pos = this.target;
+                this.vel = 0;
+              } else {
+                const subDt = dt / 3;
+                for (let s = 0; s < 3; s++) {
+                  const force = -STIFFNESS * (this.pos - this.target) - DAMPING * this.vel;
+                  this.vel += force * subDt;
+                  this.pos += this.vel * subDt;
+                }
+                if (Math.abs(this.pos - this.target) < SETTLE && Math.abs(this.vel) < SETTLE) {
+                  this.pos = this.target;
+                  this.vel = 0;
+                }
+              }
+            }
+
+            // Autoplay timer (5s)
+            const canAuto = this.autoplayEnabled
+              && !this.autoplayPermanentlyStopped
+              && !this.isPanelHovered
+              && !this.isDragging
+              && !this.isPopupOpen
+              && this.isVisible
+              && this.hasEntered
+              && !REDUCED_MOTION;
+
+            if (canAuto) {
+              this.autoplayElapsed += dt * 1000;
+              const activeFill = this.tickBtns[this.activeIdx]?.querySelector('.sl-tick-fill');
+              if (activeFill) {
+                activeFill.style.width = `${Math.min(100, (this.autoplayElapsed / this.AUTOPLAY_MS) * 100)}%`;
+              }
+              if (this.autoplayElapsed >= this.AUTOPLAY_MS) {
+                this.autoplayElapsed = 0;
+                this.stepBy(1);
+              }
+            }
+
+            const w = this.stage.clientWidth;
+            const h = this.stage.clientHeight;
+            if (Math.abs(this.pos - lastLayoutPos) > 0.0001 || w !== lastStageW || h !== lastStageH) {
+              this.layoutBodies();
+              lastLayoutPos = this.pos;
+              lastStageW = w;
+              lastStageH = h;
+            }
+            requestAnimationFrame(frame);
+          };
+          requestAnimationFrame(frame);
+        }
+
+        layoutBodies() {
+          const W = this.stage.clientWidth;
+          const H = this.stage.clientHeight;
+          if (!W || !H) return;
+
+          const isPhone = window.innerWidth <= 749;
+
+          if (isPhone) {
+            // Phones (<=749px): diagonal line of 6 characters
+            // Front at 30% width, each next one +32% right, 22px higher, 0.76x smaller
+            const baseH = Math.min(H * 0.86, 460);
+            const floorY = H - 22;
+
+            for (let i = 0; i < 12; i++) {
+              const b = this.bodies[i];
+              if (i >= 6) {
+                b.el.style.display = 'none';
+                continue;
+              }
+              b.el.style.display = '';
+              // Cyclic relative index d in [-1, 5)
+              let rel = i - this.pos;
+              rel = ((rel % 6) + 6) % 6;
+              if (rel > 4.6) rel -= 6; // Exiting left
+
+              const scale = rel < 0 ? 1 + rel * 0.15 : Math.pow(0.76, rel);
+              const x = W * (0.30 + rel * 0.32);
+              const y = floorY - Math.max(0, rel) * 22;
+              const opacity = rel < -0.6 ? 0 : (rel < 0 ? Math.max(0, 1 + rel * 1.4) : Math.max(0.15, 1 - rel * 0.22));
+              const feetOffsetPx = this.feetShift[b.lookIdx] * baseH;
+
+              b.el.style.height = `${baseH}px`;
+              b.el.style.left = '0px';
+              b.el.style.top = '0px';
+              b.el.style.transform = `translate3d(${x}px, ${y + feetOffsetPx * scale}px, 0) translate(-50%, -100%) scale(${scale.toFixed(4)})`;
+              b.el.style.opacity = opacity.toFixed(3);
+              b.el.style.filter = rel > 0.4 ? `blur(${Math.min(3, rel * 0.7).toFixed(1)}px)` : 'none';
+              b.el.style.zIndex = String(Math.round((6 - Math.max(0, rel)) * 165));
+              b.el.style.pointerEvents = opacity > 0.25 ? 'auto' : 'none';
+            }
+            return;
+          }
+
+          // Desktop 3D Turning Ring Math
+          // cx = 0.5W, R = 0.62W, P = 1.65W, floor = H - 34, horizon = 0.36H, step = 30deg, front scale boost = 1.08
+          const cx = 0.5 * W;
+          const R = 0.62 * W;
+          const P = 1.65 * W;
+          const floor = H - 34;
+          const horizon = 0.36 * H;
+          const STEP = (30 * Math.PI) / 180;
+          const baseH = Math.min(H * 0.84, 650);
+
+          for (let i = 0; i < 12; i++) {
+            const b = this.bodies[i];
+            b.el.style.display = '';
+
+            // Wrap slot relative to current pos into [-6, 6)
+            let d = i - this.pos;
+            d = ((d % 12) + 12) % 12;
+            if (d > 6) d -= 12;
+
+            const angle = d * STEP;
+            const cosA = Math.cos(angle);
+            const sinA = Math.sin(angle);
+
+            const x3d = sinA * R;
+            const z3d = (1 - cosA) * R;
+            const persp = P / (P + z3d);
+
+            const frontFactor = Math.max(0, cosA);
+            const frontBoost = 1 + 0.08 * Math.pow(frontFactor, 4);
+            const scale = persp * frontBoost;
+
+            const screenX = cx + x3d * persp;
+            const screenFloorY = horizon + (floor - horizon) * persp;
+            const feetOffsetPx = this.feetShift[b.lookIdx] * baseH * scale;
+
+            // Depth blur & opacity falloff
+            const depthNorm = Math.min(1, z3d / (2 * R));
+            const blurPx = depthNorm < 0.04 ? 0 : Math.pow(depthNorm, 1.15) * 6.5;
+            const opacity = cosA < -0.55 ? 0 : Math.max(0.12, Math.pow(Math.max(0, (cosA + 0.65) / 1.65), 1.35));
+
+            b.el.style.height = `${baseH}px`;
+            b.el.style.transform = `translate3d(${screenX.toFixed(1)}px, ${(screenFloorY + feetOffsetPx).toFixed(1)}px, 0) translate(-50%, -100%) scale(${scale.toFixed(4)})`;
+            b.el.style.opacity = opacity.toFixed(3);
+            b.el.style.filter = blurPx > 0.15 ? `blur(${blurPx.toFixed(2)}px)` : 'none';
+            b.el.style.zIndex = String(Math.round(scale * 1000));
+            b.el.style.pointerEvents = opacity > 0.3 ? 'auto' : 'none';
+          }
+        }
+      }
+
+      customElements.define('shop-look', ShopLookElement);
+    })();
+  </script>
+</body>
+</html>
