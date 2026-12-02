@@ -2898,7 +2898,7 @@
             setTimeout(() => {
               if (samples.length > 0) resolve();
               else reject(new Error('No samples extracted'));
-            }, 300);
+            }, 4000);
           });
 
           const support = await VideoDecoder.isConfigSupported(decoderConfig);
@@ -2930,6 +2930,7 @@
             const drawBestPreFrame = (frameIdx) => {
               const slot = Math.min(slotCount - 1, Math.max(0, Math.round(frameIdx / STRIDE)));
               let bmp = preFrames[slot];
+              const isExact = Boolean(bmp);
               if (!bmp) {
                 for (let d = 1; d < slotCount; d++) {
                   if (slot - d >= 0 && preFrames[slot - d]) { bmp = preFrames[slot - d]; break; }
@@ -2938,10 +2939,16 @@
               }
               if (bmp) {
                 drawCover(bmp, bmp.width, bmp.height);
-                lastDrawnFrameIdx = frameIdx;
+                // Only mark frame as settled when the exact target slot is decoded
+                if (isExact) lastDrawnFrameIdx = frameIdx;
               }
             };
             redrawCurrentFrame = () => drawBestPreFrame(targetFrameIdx);
+
+            const makeBitmap = (frame) => {
+              return createImageBitmap(frame, { resizeWidth: bmpW, resizeHeight: bmpH, resizeQuality: 'low' })
+                .catch(() => createImageBitmap(frame));
+            };
 
             const decoder = new VideoDecoder({
               output: (frame) => {
@@ -2951,7 +2958,7 @@
                 if (keep) {
                   const slot = Math.min(slotCount - 1, Math.round(idx / STRIDE));
                   pendingBitmaps++;
-                  createImageBitmap(frame, { resizeWidth: bmpW, resizeHeight: bmpH, resizeQuality: 'low' })
+                  makeBitmap(frame)
                     .then((bmp) => {
                       preFrames[slot] = bmp;
                       if (slot === 0) {
@@ -2959,14 +2966,18 @@
                         sessionStorage.setItem(CACHE_KEY, '1');
                         setLoaderProgress(100);
                         dismissPreloader();
-                      } else if (Math.round(targetFrameIdx / STRIDE) === slot) {
+                      } else if (Math.abs(Math.round(targetFrameIdx / STRIDE) - slot) <= 2) {
                         drawBestPreFrame(targetFrameIdx);
                       }
                     })
                     .catch(() => {})
-                    .finally(() => { pendingBitmaps--; });
+                    .finally(() => {
+                      try { frame.close(); } catch (_) {}
+                      pendingBitmaps--;
+                    });
+                } else {
+                  try { frame.close(); } catch (_) {}
                 }
-                frame.close();
               },
               error: () => initFallbackVideo()
             });
@@ -3168,12 +3179,20 @@
         fallbackVideo.src = 'assets/kairo_1440.mp4';
         fallbackVideo.muted = true;
         fallbackVideo.playsInline = true;
+        fallbackVideo.setAttribute('playsinline', '');
+        fallbackVideo.setAttribute('webkit-playsinline', '');
         fallbackVideo.preload = 'auto';
+        fallbackVideo.style.cssText = 'position:fixed;width:1px;height:1px;opacity:0.001;pointer-events:none;top:0;left:0;';
+        document.body.appendChild(fallbackVideo);
         fallbackVideo.addEventListener('loadeddata', () => {
           fallbackReady = true;
           sessionStorage.setItem(CACHE_KEY, '1');
+          // Unlock video decoding on mobile Safari/Chrome
+          const p = fallbackVideo.play();
+          if (p && p.then) p.then(() => fallbackVideo.pause()).catch(() => {});
           drawCover(fallbackVideo, fallbackVideo.videoWidth, fallbackVideo.videoHeight);
           dismissPreloader();
+          updateOnScroll();
         }, { once: true });
         fallbackVideo.addEventListener('seeked', () => {
           if (fallbackReady) {
@@ -3194,7 +3213,7 @@
       if (USE_SCROLL_VIDEO) {
         resizeCanvas();
         window.addEventListener('resize', resizeCanvas);
-        const triggerEvents = ['scroll', 'wheel', 'touchstart', 'pointerdown', 'keydown'];
+        const triggerEvents = ['scroll', 'wheel', 'touchstart', 'pointerdown', 'mousemove', 'keydown'];
         const onFirstInteract = () => {
           triggerEvents.forEach((ev) => window.removeEventListener(ev, onFirstInteract, { passive: true }));
           bootVideoStage();
