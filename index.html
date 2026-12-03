@@ -2752,12 +2752,14 @@
 
       function resizeCanvas() {
         if (!USE_SCROLL_VIDEO) return;
-        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-        const maxW = 1920;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const maxW = 2560;
         const targetW = Math.floor(window.innerWidth * dpr);
         const scale = targetW > maxW ? maxW / targetW : 1;
         canvas.width = Math.floor(targetW * scale);
         canvas.height = Math.floor(window.innerHeight * dpr * scale);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
         lastDrawnFrameIdx = -1;
         if (redrawCurrentFrame) redrawCurrentFrame();
       }
@@ -2914,18 +2916,19 @@
           });
 
           // If the MP4 has very few keyframes (e.g. 1 keyframe for 241 frames),
-          // random-access GOP seeking would re-decode 100+ frames on every backward scroll.
-          // Instead, decode all frames ONCE sequentially and keep every 2nd frame (~121 bitmaps at 1024x576)
-          // for instant O(1) 60fps scrubbing in both directions with zero decode lag.
+          // decode all frames ONCE sequentially and keep crisp high-res bitmaps
+          // (full native 2560x1440 for frame 0 Hero, high-quality HD for orbit frames)
+          // for instant O(1) 60fps scrubbing with maximum visual sharpness.
           if (keyframeCount <= 4 && totalFrames <= 360) {
-            const STRIDE = totalFrames > 140 ? 2 : 1;
+            const STRIDE = totalFrames > 160 ? 3 : (totalFrames > 100 ? 2 : 1);
             const slotCount = Math.ceil(totalFrames / STRIDE);
             const preFrames = new Array(slotCount).fill(null);
             let pendingBitmaps = 0;
             let feedIdx = 0;
 
-            const bmpW = Math.min(1024, videoTrack.track_width || 1024);
-            const bmpH = Math.round(bmpW * ((videoTrack.track_height || 576) / (videoTrack.track_width || 1024)));
+            const targetMaxW = IS_MOBILE() ? 1280 : 1920;
+            const bmpW = Math.min(targetMaxW, videoTrack.track_width || targetMaxW);
+            const bmpH = Math.round(bmpW * ((videoTrack.track_height || 1080) / (videoTrack.track_width || 1920)));
 
             const drawBestPreFrame = (frameIdx) => {
               const slot = Math.min(slotCount - 1, Math.max(0, Math.round(frameIdx / STRIDE)));
@@ -2945,8 +2948,9 @@
             };
             redrawCurrentFrame = () => drawBestPreFrame(targetFrameIdx);
 
-            const makeBitmap = (frame) => {
-              return createImageBitmap(frame, { resizeWidth: bmpW, resizeHeight: bmpH, resizeQuality: 'low' })
+            const makeBitmap = (frame, fullRes) => {
+              if (fullRes) return createImageBitmap(frame);
+              return createImageBitmap(frame, { resizeWidth: bmpW, resizeHeight: bmpH, resizeQuality: 'high' })
                 .catch(() => createImageBitmap(frame));
             };
 
@@ -2958,7 +2962,8 @@
                 if (keep) {
                   const slot = Math.min(slotCount - 1, Math.round(idx / STRIDE));
                   pendingBitmaps++;
-                  makeBitmap(frame)
+                  // Keep Hero frame 0 at full native 2560x1440 resolution
+                  makeBitmap(frame, slot === 0)
                     .then((bmp) => {
                       preFrames[slot] = bmp;
                       if (slot === 0) {
